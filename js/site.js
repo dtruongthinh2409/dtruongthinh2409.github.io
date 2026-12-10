@@ -3,12 +3,32 @@ const state = {
   theme:
     localStorage.getItem("site-theme") ||
     (window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light"),
+  track: "all",
   menuOpen: false,
-  roleIndex: 0,
 };
 
 const app = document.querySelector("#app");
 const navEl = document.querySelector("#nav");
+
+let stopHeroCanvas = null;
+let typewriterTimer = null;
+
+const EXPERIENCE_VISUALS = ["cadPipeline", "blenderMujoco"];
+const PROJECT_VISUALS = [
+  "cadPipeline",
+  "multiphysics",
+  "simToSim",
+  "faultHeatmap",
+  "blenderMujoco",
+];
+const SKILL_ICON_KEYS = [
+  "simulators",
+  "assets",
+  "multiphysics",
+  "twins",
+  "testing",
+  "software",
+];
 
 function esc(value) {
   return String(value ?? "").replace(/[&<>"']/g, (char) => {
@@ -49,168 +69,331 @@ function pointsHtml(points) {
   return `<ul class="points">${items.map((item) => `<li>${esc(item)}</li>`).join("")}</ul>`;
 }
 
+function themeIcon(isDark) {
+  return isDark
+    ? `<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>`
+    : `<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>`;
+}
+
 function renderNav() {
   const links = SITE.nav
     .map(
       (item) =>
-        `<a href="#${esc(item.id)}" data-nav>${esc(text(item))}</a>`,
+        `<a class="nav-link" href="#${esc(item.id)}" data-nav>${esc(text(item))}</a>`,
     )
     .join("");
 
   navEl.innerHTML = `
-    <a class="brand" href="#top">${esc(SITE.name)}</a>
-    <button class="menu" type="button" aria-expanded="${state.menuOpen}" aria-controls="nav-links">
-      <span class="sr">${state.lang === "vi" ? "Mở menu" : "Open menu"}</span>
-      <span></span><span></span><span></span>
-    </button>
-    <div class="nav-links ${state.menuOpen ? "open" : ""}" id="nav-links">
-      ${links}
-      <div class="toggles">
-        <div class="seg" role="group" aria-label="Language">
-          <button type="button" data-lang="vi" class="${state.lang === "vi" ? "on" : ""}">VI</button>
-          <button type="button" data-lang="en" class="${state.lang === "en" ? "on" : ""}">EN</button>
-        </div>
-        <button class="theme" type="button" data-theme-toggle>
-          ${state.theme === "dark" ? (state.lang === "vi" ? "Sáng" : "Light") : state.lang === "vi" ? "Tối" : "Dark"}
-        </button>
+    <div class="navbar-wrapper">
+      <div class="left-nav">
+        <a class="brand-pill" href="#top">${esc(SITE.name)}</a>
       </div>
+      <button class="menu" type="button" aria-expanded="${state.menuOpen}" aria-controls="nav-links">
+        <span class="sr">${state.lang === "vi" ? "Mở menu" : "Open menu"}</span>
+        <span></span><span></span><span></span>
+      </button>
+      <nav class="center-nav ${state.menuOpen ? "open" : ""}" id="nav-links" aria-label="Primary">
+        <div class="links-wrapper">
+          ${links}
+          <button class="nav-pill" type="button" data-lang="${state.lang === "vi" ? "en" : "vi"}" title="Switch language">
+            ${state.lang === "vi" ? "EN" : "VI"}
+          </button>
+          <button class="nav-pill theme-btn" type="button" data-theme-toggle aria-label="Toggle theme">
+            ${themeIcon(state.theme === "dark")}
+          </button>
+        </div>
+      </nav>
     </div>
   `;
 }
 
-function renderPage() {
-  const roles = list(SITE.roles);
-  const role = roles[state.roleIndex % Math.max(roles.length, 1)] || "";
+function renderProjectsList() {
+  const items = SITE.projects.items.filter(
+    (item) => state.track === "all" || (item.tracks || []).includes(state.track),
+  );
 
-  const work = SITE.work.items
-    .map((job) => {
-      const highlights = (job.highlights || [])
-        .map(
-          (block) => `
-          <article class="block">
-            <h3>${esc(text(block.title))}</h3>
-            <p>${esc(text(block.body))}</p>
-            ${pointsHtml(block.points)}
-            <ul class="tags">${tagHtml(block.tags)}</ul>
-          </article>`,
-        )
+  return items
+    .map((item) => {
+      const idx = SITE.projects.items.indexOf(item);
+      const statusKey = item.status || "planned";
+      const statusText = text(SITE.statusLabels[statusKey] || SITE.statusLabels.planned);
+      const trackPills = list(item.trackLabels)
+        .map((label) => `<span class="eyebrow-pill">${esc(label)}</span>`)
         .join("");
+      const visualKey = PROJECT_VISUALS[idx] || "cadPipeline";
+      const reverse = idx % 2 === 1 ? "is-reversed" : "";
+
+      const repoHtml = item.repo
+        ? `<a class="btn-inline" href="${esc(item.repo)}" target="_blank" rel="noreferrer">${esc(
+            text(item.isBaselineRepo ? SITE.projects.baselineRepoLabel : SITE.projects.repoLabel),
+          )} &rarr;</a>`
+        : "";
 
       return `
-        <section class="job">
-          <header class="job-head">
-            <div>
-              <p class="org">${esc(text(job.org))}</p>
-              <h3>${esc(text(job.role))}</h3>
+        <article class="showcase-card ${reverse} reveal">
+          <div class="showcase-media">
+            ${VISUALS.mediaPanel(visualKey, item.media, esc(text(item.title)))}
+            <span class="media-badge">${esc(item.number)}</span>
+          </div>
+          <div class="showcase-copy">
+            <div class="showcase-top">
+              <div class="track-pills">${trackPills}</div>
+              <span class="status status-${esc(statusKey)}">${esc(statusText)}</span>
             </div>
-            <p class="dates">${esc(text(job.dates))}</p>
-          </header>
-          <p class="summary">${esc(text(job.summary))}</p>
-          <div class="blocks">${highlights}</div>
-        </section>`;
+            <h3>${esc(text(item.title))}</h3>
+            <p class="showcase-summary">${esc(text(item.summary))}</p>
+            ${pointsHtml(item.deliverables)}
+            <p class="validation">
+              <strong>${esc(text(SITE.projects.validationLabel))}:</strong>
+              ${esc(text(item.validation))}
+            </p>
+            <div class="showcase-foot">
+              <ul class="tags">${tagHtml(item.tags)}</ul>
+              ${repoHtml}
+            </div>
+          </div>
+        </article>`;
+    })
+    .join("");
+}
+
+function startTypewriter() {
+  if (typewriterTimer) {
+    window.clearTimeout(typewriterTimer);
+    typewriterTimer = null;
+  }
+  const el = document.querySelector("#hero-typewriter");
+  const roles = list(SITE.roles);
+  if (!el || !roles.length) return;
+
+  const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if (reduced) {
+    el.textContent = roles[0];
+    return;
+  }
+
+  let wordIdx = 0;
+  let charIdx = roles[0].length;
+  let deleting = false;
+  el.textContent = roles[0];
+
+  function tick() {
+    const word = roles[wordIdx];
+    if (!deleting) {
+      if (charIdx < word.length) {
+        charIdx += 1;
+        el.textContent = word.slice(0, charIdx);
+        typewriterTimer = window.setTimeout(tick, 62);
+      } else {
+        deleting = true;
+        typewriterTimer = window.setTimeout(tick, 2200);
+      }
+    } else if (charIdx > 0) {
+      charIdx -= 1;
+      el.textContent = word.slice(0, charIdx);
+      typewriterTimer = window.setTimeout(tick, 34);
+    } else {
+      deleting = false;
+      wordIdx = (wordIdx + 1) % roles.length;
+      typewriterTimer = window.setTimeout(tick, 260);
+    }
+  }
+
+  typewriterTimer = window.setTimeout(() => {
+    deleting = true;
+    tick();
+  }, 2400);
+}
+
+function observeReveals() {
+  const nodes = document.querySelectorAll(".reveal");
+  if (!("IntersectionObserver" in window)) return;
+  const vh = window.innerHeight || 900;
+  const io = new IntersectionObserver(
+    (entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.remove("is-hidden");
+          io.unobserve(entry.target);
+        }
+      });
+    },
+    { threshold: 0.02, rootMargin: "80px 0px 80px 0px" },
+  );
+  nodes.forEach((n) => {
+    const rect = n.getBoundingClientRect();
+    if (rect.top > vh + 60) {
+      n.classList.add("is-hidden");
+      io.observe(n);
+    } else {
+      n.classList.remove("is-hidden");
+    }
+  });
+}
+
+function renderPage() {
+  if (stopHeroCanvas) {
+    stopHeroCanvas();
+    stopHeroCanvas = null;
+  }
+
+  const rolePills = (SITE.rolePills || [])
+    .map((pill) => `<li>${esc(pill)}</li>`)
+    .join("");
+
+  const expJob = SITE.experience?.items?.[0];
+  const experienceShowcases = (expJob?.highlights || [])
+    .map((block, idx) => {
+      const reverse = idx % 2 === 1 ? "is-reversed" : "";
+      const visualKey = EXPERIENCE_VISUALS[idx] || "cadPipeline";
+      return `
+        <article class="showcase-card ${reverse} reveal">
+          <div class="showcase-media">
+            ${VISUALS.mediaPanel(visualKey, block.media, esc(text(block.title)))}
+          </div>
+          <div class="showcase-copy">
+            <span class="eyebrow-pill">${esc(text(expJob.role))} · ${esc(text(expJob.dates))}</span>
+            <h3>${esc(text(block.title))}</h3>
+            <p class="showcase-summary">${esc(text(block.body))}</p>
+            ${pointsHtml(block.points)}
+            <ul class="tags">${tagHtml(block.tags)}</ul>
+          </div>
+        </article>`;
     })
     .join("");
 
-  const schools = SITE.education.items
+  const focusCards = SITE.focus.items
     .map(
-      (item) => `
-      <article class="card">
-        <header class="job-head">
-          <div>
-            <p class="org">${esc(text(item.school))}</p>
-            <h3>${esc(text(item.degree))}</h3>
-          </div>
-          <p class="dates">${esc(text(item.dates))}</p>
-        </header>
-        <p>${esc(text(item.detail))}</p>
+      (pillar) => `
+      <article class="focus-card reveal">
+        <span class="pillar-num">${esc(pillar.index)}</span>
+        <h3>${esc(text(pillar.title))}</h3>
+        <p>${esc(text(pillar.summary))}</p>
+        ${pointsHtml(pillar.points)}
+        <ul class="tags">${tagHtml(pillar.tags)}</ul>
       </article>`,
     )
     .join("");
 
-  const writing = SITE.writing.items
-    .map((item) => {
-      const title = esc(text(item.title));
-      const heading = item.href
-        ? `<a href="${esc(item.href)}" target="_blank" rel="noreferrer">${title}</a>`
-        : title;
-      return `
-        <li class="write">
-          <h3>${heading}</h3>
-          <p>${esc(text(item.venue))}</p>
-        </li>`;
-    })
-    .join("");
-
-  const projects = SITE.projects.items
+  const filters = SITE.trackFilters
     .map(
-      (item) => `
-      <article class="card project">
-        <p class="label">${esc(text(item.label))}</p>
-        <h3>${esc(text(item.title))}</h3>
-        <p class="meta">${esc(text(item.meta))}</p>
-        <p>${esc(text(item.body))}</p>
-      </article>`,
+      (f) => `
+      <button
+        type="button"
+        class="filter-btn ${state.track === f.id ? "on" : ""}"
+        data-track="${esc(f.id)}"
+      >
+        ${esc(text(f))}
+      </button>`,
     )
     .join("");
 
   const skills = SITE.skills.groups
-    .map(
-      (group) => `
-      <article class="card skill">
+    .map((group, idx) => {
+      const iconKey = SKILL_ICON_KEYS[idx % SKILL_ICON_KEYS.length];
+      return `
+      <article class="skill-item reveal">
+        <div class="skill-icon">${VISUALS.skillIcons[iconKey] || ""}</div>
         <h3>${esc(text(group.title))}</h3>
-        <ul class="tags">${tagHtml(group.items)}</ul>
-      </article>`,
-    )
+        <p>${esc((group.items || []).join(" · "))}</p>
+      </article>`;
+    })
     .join("");
 
+  const heroStyle = SITE.heroImage
+    ? `style="background-image: linear-gradient(180deg, rgba(10,15,28,0.45), rgba(10,15,28,0.86)), url('${esc(SITE.heroImage)}')"`
+    : "";
+
   app.innerHTML = `
-    <section class="hero" id="top">
-      <p class="eyebrow">${esc(text(SITE.greeting))}</p>
-      <h1>${esc(SITE.name)}</h1>
-      <p class="role" aria-live="polite">${esc(role)}</p>
-      <p class="lede">${esc(text(SITE.intro))}</p>
+    <section class="hero-banner" id="top" ${heroStyle}>
+      <canvas class="hero-canvas" id="hero-canvas" aria-hidden="true"></canvas>
+      <div class="hero-vignette" aria-hidden="true"></div>
+      <div class="hero-inner">
+        <ul class="hero-pills">${rolePills}</ul>
+        <h1 class="hero-name">
+          <span class="hero-greet">${esc(text(SITE.greeting))}</span> ${esc(SITE.name)}
+        </h1>
+        <p class="hero-role-line">
+          <span>${state.lang === "vi" ? "Tôi là " : "I am a "}</span>
+          <span class="hero-specialty" id="hero-typewriter">${esc(list(SITE.roles)[0] || "")}</span><span class="cursor" aria-hidden="true">|</span>
+        </p>
+        <p class="hero-summary">${esc(text(SITE.intro))}</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#projects">${esc(text(SITE.heroCta.projects))}</a>
+          <a class="btn btn-glass" href="#experience">${state.lang === "vi" ? "Kinh nghiệm thực tế" : "Current Experience"}</a>
+          <a class="btn btn-glass" href="${esc(SITE.github)}" target="_blank" rel="noreferrer">${esc(text(SITE.heroCta.github))}</a>
+        </div>
+      </div>
+      <a class="scroll-cue" href="#experience" aria-label="Scroll down">
+        <span></span>
+      </a>
     </section>
 
-    <section id="work">
-      <p class="kicker">${esc(text(SITE.work.kicker))}</p>
-      <h2>${esc(text(SITE.work.title))}</h2>
-      ${work}
-    </section>
+    <div class="page-body">
+      ${
+        expJob
+          ? `<section class="section" id="experience">
+        <div class="section-head reveal">
+          <p class="section-kicker">${esc(text(SITE.experience.kicker))}</p>
+          <h2>${esc(text(SITE.experience.title))}</h2>
+          <p class="section-accent">${esc(text(expJob.org))} · ${esc(text(expJob.dates))}</p>
+          <p class="section-lead">${esc(text(expJob.summary))}</p>
+        </div>
+        <div class="showcase-stack">${experienceShowcases}</div>
+      </section>`
+          : ""
+      }
 
-    <section id="education">
-      <p class="kicker">${esc(text(SITE.education.kicker))}</p>
-      <h2>${esc(text(SITE.education.title))}</h2>
-      <div class="stack">${schools}</div>
-    </section>
+      <section class="section" id="focus">
+        <div class="section-head reveal">
+          <p class="section-kicker">${esc(text(SITE.focus.kicker))}</p>
+          <h2>${esc(text(SITE.focus.title))}</h2>
+          <p class="section-lead">${esc(text(SITE.focus.subtitle))}</p>
+        </div>
+        <div class="pillars">${focusCards}</div>
+      </section>
 
-    <section id="writing">
-      <p class="kicker">${esc(text(SITE.writing.kicker))}</p>
-      <h2>${esc(text(SITE.writing.title))}</h2>
-      <ol class="writes">${writing}</ol>
-    </section>
+      <section class="section" id="projects">
+        <div class="section-head reveal">
+          <p class="section-kicker">${esc(text(SITE.projects.kicker))}</p>
+          <h2>${esc(text(SITE.projects.title))}</h2>
+          <p class="section-lead">${esc(text(SITE.projects.subtitle))}</p>
+        </div>
+        <div class="filters" role="group" aria-label="Filter projects by track">
+          ${filters}
+        </div>
+        <div class="showcase-stack" id="project-list">
+          ${renderProjectsList()}
+        </div>
+      </section>
 
-    <section id="projects">
-      <p class="kicker">${esc(text(SITE.projects.kicker))}</p>
-      <h2>${esc(text(SITE.projects.title))}</h2>
-      <div class="grid">${projects}</div>
-    </section>
+      <section class="section" id="skills">
+        <div class="section-head reveal">
+          <p class="section-kicker">${esc(text(SITE.skills.kicker))}</p>
+          <h2>${esc(text(SITE.skills.title))}</h2>
+        </div>
+        <div class="skills-grid">${skills}</div>
+      </section>
 
-    <section id="skills">
-      <p class="kicker">${esc(text(SITE.skills.kicker))}</p>
-      <h2>${esc(text(SITE.skills.title))}</h2>
-      <div class="grid">${skills}</div>
-    </section>
-
-    <section id="contact" class="contact">
-      <p class="kicker">${esc(text(SITE.contact.kicker))}</p>
-      <h2>${esc(text(SITE.contact.title))}</h2>
-      <p class="lede">${esc(text(SITE.contact.body))}</p>
-      <p class="contact-links">
-        <a href="mailto:${esc(SITE.email)}">${esc(SITE.email)}</a>
-        <a href="${esc(SITE.github)}" target="_blank" rel="noreferrer">${esc(SITE.githubLabel)}</a>
-      </p>
-    </section>
+      <footer class="footer-section reveal" id="contact">
+        <div class="footer-card">
+          <p class="section-kicker">${esc(text(SITE.contact.kicker))}</p>
+          <h2>${esc(text(SITE.contact.title))}</h2>
+          <p class="footer-lead">${esc(text(SITE.contact.body))}</p>
+          <div class="footer-links">
+            ${SITE.email ? `<a class="btn btn-primary" href="mailto:${esc(SITE.email)}">${esc(SITE.email)}</a>` : ""}
+            ${SITE.linkedin ? `<a class="btn btn-outline" href="${esc(SITE.linkedin)}" target="_blank" rel="noreferrer">LinkedIn</a>` : ""}
+            <a class="btn btn-primary" href="${esc(SITE.github)}" target="_blank" rel="noreferrer">${esc(SITE.githubLabel)}</a>
+          </div>
+          <p class="footer-copy">&copy; ${new Date().getFullYear()} ${esc(SITE.name)} · Simulation Robotics &amp; Digital Twins</p>
+        </div>
+      </footer>
+    </div>
   `;
+
+  stopHeroCanvas = VISUALS.mountHeroCanvas(document.querySelector("#hero-canvas"));
+  startTypewriter();
+  observeReveals();
 }
 
 function render() {
@@ -246,12 +429,26 @@ navEl.addEventListener("click", (event) => {
   }
 });
 
+app.addEventListener("click", (event) => {
+  const trackBtn = event.target.closest("[data-track]");
+  if (!trackBtn) return;
+  state.track = trackBtn.dataset.track;
+  document.querySelectorAll("[data-track]").forEach((btn) => {
+    btn.classList.toggle("on", btn.dataset.track === state.track);
+  });
+  const listEl = document.querySelector("#project-list");
+  if (listEl) {
+    listEl.innerHTML = renderProjectsList();
+    observeReveals();
+  }
+});
+
 render();
 
-window.setInterval(() => {
-  const roles = list(SITE.roles);
-  if (roles.length < 2) return;
-  state.roleIndex = (state.roleIndex + 1) % roles.length;
-  const roleEl = document.querySelector(".role");
-  if (roleEl) roleEl.textContent = roles[state.roleIndex];
-}, 2400);
+if (window.location.hash) {
+  const target = document.querySelector(window.location.hash);
+  if (target) {
+    target.scrollIntoView({ behavior: "instant" });
+    observeReveals();
+  }
+}
