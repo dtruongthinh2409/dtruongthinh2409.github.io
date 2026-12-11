@@ -1,16 +1,18 @@
 /**
  * All site content (Vietnamese + English) lives in this file.
- * - Update `experience.items[0].org` and `dates` whenever you want to add your company name.
- * - As you complete each flagship project, update:
- *     status: "planned" -> "in_progress" -> "completed"
- *     repo: "https://github.com/dtruongthinh2409/<repo-name>"
- *     validation: replace target metrics with measured results
+ * - Replace `experience.current.org` whenever you want to display your exact company name publicly.
+ * - Add `heroImage: "assets/..."` or `media: "assets/..."` on any item to replace schematics with real renders/videos.
  */
 window.SITE = {
-  name: "thinhdt",
+  brand: "thinhdt",
+  name: {
+    vi: "Đặng Trường Thịnh",
+    en: "Dang Truong Thinh",
+  },
   heroImage: "", // Optional: e.g. "assets/hero-blender-render.webp"
-  email: "",
-  linkedin: "",
+  email: "dtruongthinh2409@gmail.com",
+  linkedin: "https://www.linkedin.com/in/dangtruongthinh",
+  linkedinLabel: "linkedin.com/in/dangtruongthinh",
   github: "https://github.com/dtruongthinh2409",
   githubLabel: "github.com/dtruongthinh2409",
 
@@ -44,7 +46,8 @@ window.SITE = {
   },
 
   heroCta: {
-    projects: { vi: "Xem 5 dự án trọng tâm", en: "Explore flagship projects" },
+    projects: { vi: "Xem dự án", en: "Explore Projects" },
+    experience: { vi: "Kinh nghiệm", en: "Experience" },
     github: { vi: "GitHub", en: "GitHub" },
   },
 
@@ -52,92 +55,159 @@ window.SITE = {
     { id: "experience", vi: "Kinh nghiệm", en: "Experience" },
     { id: "focus", vi: "Chuyên môn", en: "Focus" },
     { id: "projects", vi: "Dự án", en: "Projects" },
+    { id: "education", vi: "Học vấn", en: "Education" },
     { id: "skills", vi: "Kỹ năng", en: "Skills" },
     { id: "contact", vi: "Liên hệ", en: "Contact" },
   ],
 
   statusLabels: {
-    completed: { vi: "Hoàn thành", en: "Completed" },
-    in_progress: { vi: "Đang triển khai", en: "In Progress" },
-    planned: { vi: "Kế hoạch", en: "Roadmap" },
+    completed: { vi: "Đã hoàn thành", en: "Completed" },
+    in_progress: { vi: "Đang phát triển", en: "In Progress" },
+    planned: { vi: "Lộ trình R&D", en: "Roadmap" },
   },
 
   trackFilters: [
-    { id: "all", vi: "Tất cả (5)", en: "All (5)" },
+    { id: "all", vi: "Tất cả", en: "All" },
+    { id: "shipped", vi: "Đã triển khai (3)", en: "Shipped (3)" },
+    { id: "roadmap", vi: "Lộ trình R&D (4)", en: "R&D Roadmap (4)" },
     { id: "sim-robotics", vi: "Simulation Robotics", en: "Simulation Robotics" },
     { id: "sim-eng", vi: "Simulation Engineering", en: "Simulation Engineering" },
     { id: "digital-twins", vi: "Digital Twins", en: "Digital Twins" },
   ],
 
   experience: {
-    kicker: { vi: "Kinh nghiệm thực tế", en: "Current Experience" },
+    kicker: { vi: "Kinh nghiệm làm việc", en: "Work Experience" },
     title: {
-      vi: "Công việc mô phỏng & Digital Twins",
-      en: "Production Simulation & Digital Twins",
+      vi: "Kinh nghiệm thực chiến Robotics & Simulation",
+      en: "Robotics Simulation & Engineering Experience",
     },
-    items: [
+    current: {
+      // TODO: Thay bằng tên công ty chính thức khi bạn muốn công khai
+      org: {
+        vi: "Tự động hóa & Robotics Công nghiệp",
+        en: "Industrial Automation & Robotics",
+      },
+      role: {
+        vi: "Kỹ sư Tự động hóa (Mô phỏng Robotics · Toàn thời gian)",
+        en: "Automation Engineer (Robotics Simulation · Full-time)",
+      },
+      dates: { vi: "03/2026 — Hiện tại", en: "Mar 2026 — Present" },
+      summary: {
+        vi: "Phụ trách mô phỏng robotics đa nền tảng (MuJoCo, Isaac Sim, Blender), hỗ trợ trực tiếp các nhóm perception, navigation, manipulation và cơ khí trên các dự án inspection, mobile cobot và tự động hóa nhà máy.",
+        en: "Focused on multi-engine robotics simulation across MuJoCo, Isaac Sim, and Blender—supporting perception, navigation, manipulation, and mechanical teams across inspection, mobile manipulation, and factory automation projects.",
+      },
+      highlights: [
+        {
+          visual: "cadPipeline",
+          title: {
+            vi: "Nền tảng mô phỏng nội bộ, SIL & Thư viện Sim-Ready Assets",
+            en: "Internal Simulation Platform, SIL Interfaces & Sim-Ready Asset Library",
+          },
+          body: {
+            vi: "Xây dựng nền tảng mô phỏng đa robot từ đầu kèm thư viện asset chuẩn hóa từ CAD sang nhiều định dạng, giúp các nhóm thuật toán SLAM, navigation và motion planning kiểm chứng trước khi chạy phần cứng.",
+            en: "Built a modular internal simulation platform and cross-format CAD-to-SimReady asset library enabling SLAM, navigation, and motion-planning teams to benchmark and validate stacks before hardware trials.",
+          },
+          points: {
+            vi: [
+              "Xây dựng nền tảng mô phỏng với giao tiếp điều khiển/cảm biến ROS 2, cấu hình scene mô-đun, vật cản động và tối ưu hiệu năng cho đội SLAM & Navigation.",
+              "Chuẩn hóa thư viện sim-ready assets dùng chung (robot, tay gắp, cảm biến, đồ gá công nghiệp) từ CAD sang URDF, OpenUSD và MJCF — đồng nhất động học và hình học va chạm.",
+              "Triển khai giao tiếp Software-in-the-Loop (SIL) (thực thi quỹ đạo, trạng thái robot, bản đồ vật cản) tích hợp bộ lập kế hoạch chuyển động cho hệ dual-arm mobile manipulator.",
+            ],
+            en: [
+              "Built an internal simulation platform with ROS 2 control/sensor interfaces, modular scenes, dynamic obstacles, and runtime optimizations for SLAM and navigation benchmarking.",
+              "Standardized a shared sim-ready asset library (robots, grippers, sensors, industrial fixtures) converted from CAD across URDF, OpenUSD, and MJCF with consistent kinematics and collision geometry.",
+              "Implemented Software-in-the-Loop (SIL) interfaces (trajectory execution, robot state, obstacle-map exchange) integrating external motion planners to validate dual-arm pick-and-place flows before hardware trials.",
+            ],
+          },
+          tags: ["ROS 2", "URDF / MJCF / OpenUSD", "SIL Testing", "Dual-Arm Mobile Cobot", "Sim-Ready Assets"],
+        },
+        {
+          visual: "mujocoRgbd",
+          title: {
+            vi: "Plugin RGB-D trên MuJoCo, Blender Digital Twins & Tích hợp Hiện trường",
+            en: "MuJoCo RGB-D Plugin, Blender Digital Twins & Field-to-Bringup",
+          },
+          body: {
+            vi: "Phát triển cảm biến ảo và pipeline dữ liệu tổng hợp trên MuJoCo, kết hợp Blender dựng cảnh 3D/animation demo nhà máy (tách lớp MuJoCo vật lý & Blender dựng hình) và hỗ trợ thiết kế cơ khí, bringup robot thật.",
+            en: "Developed custom MuJoCo RGB-D sensor tooling and multi-camera synthetic data workflows alongside Blender 3D digital twin demos, on-site factory surveys, mechanical design verification, and hardware bringup.",
+          },
+          points: {
+            vi: [
+              "Phát triển plugin camera RGB-D cho MuJoCo (RGB, depth, segmentation) mô phỏng sát camera thực tế và quy trình sinh dữ liệu tổng hợp đa camera, xử lý sai lệch hệ trục tọa độ & tư thế camera.",
+              "Trực tiếp đi khảo sát hiện trường nhà máy, dựng scene & animation 3D digital twin bằng Blender (tách lớp MuJoCo làm physics engine, Blender làm rendering engine) phục vụ đánh giá giải pháp & demo.",
+              "Thiết kế cụm cơ khí (FreeCAD/CAD) phục vụ bài toán 3D inspection & mobile cobot, kiểm chứng trước trên mô phỏng rồi hỗ trợ gia công, tích hợp phần cứng và bringup hệ thống.",
+            ],
+            en: [
+              "Developed a MuJoCo RGB-D camera plugin (RGB, depth, segmentation) mirroring physical cameras and built multi-camera synthetic data workflows, resolving coordinate-frame and pose discrepancies.",
+              "Conducted on-site factory feasibility surveys and built 3D digital twin scenes & animations in Blender (decoupling MuJoCo physics with Blender rendering) for customer demos and layout validation.",
+              "Designed mechanical assemblies (FreeCAD/CAD) for 3D inspection and mobile manipulation, validated in simulation prior to fabrication, and supported hardware integration and system bringup.",
+            ],
+          },
+          tags: ["MuJoCo RGB-D Plugin", "Blender (Render & Anim)", "Synthetic Data", "Factory Surveys", "Mechanical & Bringup"],
+        },
+      ],
+    },
+    previousTitle: {
+      vi: "Chặng đường trước đó",
+      en: "Previous Experience",
+    },
+    previous: [
       {
         org: {
-          vi: "Mô phỏng Robot & Bản sao số Nhà máy",
-          en: "Robotics Simulation & Factory Digital Twins",
+          vi: "Freelance & RoboLearn",
+          en: "Freelance & RoboLearn",
         },
         role: {
-          vi: "Simulation Robotics & Asset Engineer",
-          en: "Simulation Robotics & Asset Engineer",
+          vi: "Kỹ sư Mô phỏng Robotics (Freelance) & Giảng viên bán thời gian",
+          en: "Freelance Robotics Simulation Engineer & Part-time Instructor",
         },
-        dates: { vi: "Hiện tại", en: "Present" },
+        dates: { vi: "10/2025 — 02/2026", en: "Oct 2025 — Feb 2026" },
         summary: {
-          vi: "Phụ trách khâu chuẩn hóa tài sản mô phỏng (SimReady assets), dựng môi trường & scene demo nhà máy đa simulator, làm cầu nối từ hiện trường thực tế sang nền tảng kiểm thử cho đội thuật toán.",
-          en: "Own SimReady robot and environment assets, factory demo scenes, and multi-simulator packaging—bridging physical factory sites with test-ready simulation environments for algorithm teams.",
+          vi: "Thực hiện các dự án mô phỏng robot cho khách hàng đồng thời giảng dạy chuyên sâu về ROS 2 và mô phỏng robotics.",
+          en: "Delivered client robotics simulation projects while teaching practical ROS 2 and robotics simulation courses.",
         },
-        highlights: [
-          {
-            title: {
-              vi: "CAD → SimReady Assets đa định dạng (URDF · MJCF · SDF · OpenUSD)",
-              en: "Multi-Format CAD-to-SimReady Asset Pipeline",
-            },
-            body: {
-              vi: "Chuyển đổi mô hình CAD cơ khí thành tài sản robot và đồ gá chuẩn vật lý, vận hành ổn định trên nhiều physics engine tùy yêu cầu R&D và triển khai.",
-              en: "Convert raw mechanical CAD assemblies into lightweight, physics-consistent robot and fixture assets across target physics engines.",
-            },
-            points: {
-              vi: [
-                "Xây dựng và chuẩn hóa mô tả robot cho URDF/Xacro (ROS 2), MJCF (MuJoCo), SDF (Gazebo) và OpenUSD.",
-                "Dùng Blender tối ưu mesh hiển thị, dựng vật liệu PBR và tạo collision proxy (convex decomposition); gán khối lượng, tensor quán tính, chuỗi khớp và giới hạn chuyển động.",
-                "Kiểm tra độ ổn định tiếp xúc, tự va chạm ở tư thế gốc và đáp ứng truyền động khớp trước khi bàn giao nội bộ.",
-              ],
-              en: [
-                "Author and standardize robot descriptions across URDF/Xacro (ROS 2), MJCF (MuJoCo), SDF (Gazebo), and OpenUSD.",
-                "Use Blender for visual mesh cleanup, PBR materials, and convex collision proxies; configure mass/inertia tensors, kinematic trees, and joint limits.",
-                "Verify contact stability, rest-pose self-collisions, and joint drive response before releasing assets internally.",
-              ],
-            },
-            tags: ["CAD → Sim", "Blender", "URDF / Xacro", "MJCF (MuJoCo)", "SDF (Gazebo)", "OpenUSD"],
-          },
-          {
-            title: {
-              vi: "Khảo sát nhà máy → Dựng Scene & Animation (Blender + MuJoCo) → Bàn giao thuật toán",
-              en: "Factory Survey → Blender + MuJoCo Demo Scenes → Algorithm Handoff",
-            },
-            body: {
-              vi: "Trực tiếp đi khảo sát hiện trường nhà máy, chuyển hóa mặt bằng và quy trình vận hành thành môi trường & animation demo trực quan, tách rõ lớp mô phỏng vật lý và lớp dựng hình.",
-              en: "Conduct on-site factory surveys, translate floor layouts and workflows into high-impact demo scenes and animations, cleanly decoupling physics simulation from photorealistic rendering.",
-            },
-            points: {
-              vi: [
-                "Khảo sát mặt bằng, dây chuyền và ràng buộc vận hành tại nhà máy để lên ý tưởng kịch bản và dựng trọn vẹn môi trường 3D, ánh sáng và animation demo trên Blender.",
-                "Triển khai kiến trúc tách lớp: dùng MuJoCo làm physics engine tính động lực học/tiếp xúc chính xác, đồng bộ trạng thái sang Blender làm rendering engine để xuất hình ảnh/video demo chất lượng cao.",
-                "Đóng gói môi trường vật lý gọn nhẹ, tài sản và giao diện ROS 2 chuẩn hóa để bàn giao cho đội thuật toán (navigation, manipulation, perception, RL) tích hợp và đánh giá.",
-              ],
-              en: [
-                "Survey factory layouts and operational constraints on site to concept scenarios and build complete 3D environments, industrial lighting, and workflow animations in Blender.",
-                "Run a decoupled physics-rendering pipeline: MuJoCo as the physics engine for accurate dynamics and contacts, synced into Blender as the rendering engine for photorealistic factory demos.",
-                "Package lightweight physics worlds, assets, and standardized ROS 2 interfaces for handoff to navigation, manipulation, perception, and RL teams.",
-              ],
-            },
-            tags: ["Blender (Render & Anim)", "MuJoCo Physics", "Factory Survey", "Digital Twins", "Algorithm Handoff"],
-          },
-        ],
+        points: {
+          vi: [
+            "Freelance (Simulation): xây dựng môi trường mô phỏng, mô hình robot và kịch bản kiểm thử theo bài toán thực tế của khách hàng.",
+            "RoboLearn (Giảng viên bán thời gian): giảng dạy khóa học ROS 2 về mô phỏng robot, xử lý cảm biến, navigation, ước lượng trạng thái và tích hợp AI.",
+          ],
+          en: [
+            "Freelance (Simulation): delivered robotics simulation environments, custom robot models, and test workflows for clients.",
+            "RoboLearn (Part-time Instructor): taught ROS 2 courses covering robot simulation, sensor processing, navigation, state estimation, and AI integration.",
+          ],
+        },
+        tags: ["ROS 2", "Robot Simulation", "Navigation", "Teaching", "State Estimation"],
+      },
+      {
+        org: {
+          vi: "Leon Legion LLC · Atomix Robotics",
+          en: "Leon Legion LLC · Atomix Robotics",
+        },
+        orgHref: "https://www.linkedin.com/company/atomixrobotics/",
+        role: {
+          vi: "Kỹ sư Robotics (Toàn thời gian) — Dự án Robot vệ sinh tự hành",
+          en: "Robotics Engineer (Full-time) — Autonomous Restroom Cleaning Robot",
+        },
+        dates: { vi: "04/2024 — 09/2025", en: "Apr 2024 — Sep 2025" },
+        summary: {
+          vi: "Kỹ sư robotics nòng cốt phát triển nền tảng mobile manipulation tự hành từ thiết kế, mô phỏng (Gazebo & Isaac Sim), phần cứng điện/PCB đến chạy thử thực tế.",
+          en: "Core robotics engineer building an autonomous mobile manipulation platform across simulation (Gazebo & Isaac Sim), navigation, manipulation, PCB/electrical integration, and real-world bringup.",
+        },
+        points: {
+          vi: [
+            "Xây dựng môi trường mô phỏng trên Gazebo & Isaac Sim, chuyển CAD sang URDF/Xacro, kiểm chứng cây TF, mô hình va chạm và vị trí cảm biến đảm bảo khớp sim-to-real.",
+            "Thiết lập mô phỏng đa robot (đế di động + tay máy xArm7) qua OmniGraph ROS 2 bridge; phối hợp Nav2 và MoveIt 2 kiểm chứng chuỗi gắp/thả – di chuyển.",
+            "Thiết kế PCB, lắp ráp và tích hợp cụm thay đầu kẹp chân không (vacuum-gripper tool changer) giao tiếp serial/ROS 2 với xArm7.",
+            "Cấu hình driver LiDAR, IMU, cảm biến siêu âm, sensor fusion, đấu nối điện/phân phối nguồn và tinh chỉnh SLAM/Nav2 từ mô phỏng ra robot thật.",
+          ],
+          en: [
+            "Built Gazebo & Isaac Sim environments from CAD → URDF/Xacro, validating TF frames, collision meshes, and sensor placement for sim-to-real consistency.",
+            "Integrated multi-robot simulation (mobile base + xArm7 arm) over the OmniGraph ROS 2 bridge, validating Nav2 + MoveIt 2 pick/place–navigation handoff.",
+            "Designed, soldered, and integrated a vacuum-gripper tool changer PCB communicating with xArm7 over serial/ROS 2.",
+            "Configured LiDAR, IMU, and ultrasonic drivers with sensor fusion; owned electrical wiring/power distribution and tuned SLAM + Nav2 from simulation to physical robot trials.",
+          ],
+        },
+        tags: ["Gazebo", "Isaac Sim", "ROS 2", "Nav2 & MoveIt 2", "xArm7", "PCB & Wiring", "Sensor Fusion"],
       },
     ],
   },
@@ -149,8 +219,8 @@ window.SITE = {
       en: "Three engineering tracks",
     },
     subtitle: {
-      vi: "Đặt trọng tâm vào nền tảng vật lý, hiệu chuẩn mô hình và kiểm chứng hệ thống — chọn đúng engine (MuJoCo, Gazebo, Isaac Sim) cho từng bài toán thay vì phụ thuộc một công cụ duy nhất.",
-      en: "Grounded in mechanics, model calibration, and verification—selecting the right simulator (MuJoCo, Gazebo, Isaac Sim) for each engineering problem rather than tying workflows to a single vendor.",
+      vi: "Đặt trọng tâm vào nền tảng vật lý, hiệu chuẩn mô hình và kiểm chứng hệ thống — chọn đúng engine (MuJoCo, Gazebo, Blender, Isaac Sim) cho từng bài toán thay vì phụ thuộc một công cụ duy nhất.",
+      en: "Grounded in mechanics, model calibration, and verification—selecting the right simulator (MuJoCo, Gazebo, Blender, Isaac Sim) for each problem rather than locking workflows to a single vendor.",
     },
     items: [
       {
@@ -161,22 +231,22 @@ window.SITE = {
           en: "Simulation Robotics Engineer",
         },
         summary: {
-          vi: "Xây dựng mô hình động lực học, bộ truyền động và tiếp xúc chính xác cho robot khớp nối/humanoid; thực hiện System Identification và đối chứng sim-to-sim để thu hẹp khoảng cách với phần cứng thật.",
-          en: "Model accurate rigid-body dynamics, actuators, and contact physics for articulated and humanoid robots; apply System Identification and sim-to-sim correlation to close the gap to hardware.",
+          vi: "Xây dựng mô hình động lực học, bộ truyền động và tiếp xúc chuẩn vật lý đa định dạng (URDF, MJCF, SDF, OpenUSD); hiệu chuẩn System ID và kiểm chứng chuyển giao sim-to-sim / sim-to-real.",
+          en: "Build physics-accurate dynamics, actuator, and contact models across URDF, MJCF, SDF, and OpenUSD; calibrate via System ID and validate sim-to-sim / sim-to-real transfer.",
         },
         points: {
           vi: [
-            "Chuẩn hóa robot đa định dạng từ CAD: URDF/Xacro, MJCF (MuJoCo), SDF (Gazebo) và OpenUSD.",
-            "System ID: ước lượng ma sát, quán tính phản ánh (armature), độ trễ truyền động và giảm chấn khớp.",
-            "Kiểm chứng chuyển giao chính sách & bộ điều khiển qua nhiều solver cho manipulation và balance recovery.",
+            "CAD → SimReady đa định dạng: URDF/Xacro, MJCF (MuJoCo), SDF (Gazebo) và OpenUSD.",
+            "Plugin cảm biến ảo (MuJoCo RGB-D), System ID (ma sát, armature, damping, độ trễ) và kiểm chứng tiếp xúc.",
+            "Huấn luyện RL / teleop và đối chứng chính sách điều khiển qua nhiều physics solver.",
           ],
           en: [
-            "Multi-format robot authoring from CAD: URDF/Xacro, MJCF (MuJoCo), SDF (Gazebo), and OpenUSD.",
-            "System ID for contact friction, reflected inertia (armature), actuator delay, and joint damping.",
-            "Cross-solver validation of manipulation, locomotion, and balance-recovery controllers.",
+            "Multi-format CAD-to-SimReady pipelines: URDF/Xacro, MJCF (MuJoCo), SDF (Gazebo), and OpenUSD.",
+            "Custom virtual sensors (MuJoCo RGB-D), System ID (friction, armature, damping, lag), and contact tuning.",
+            "RL/teleop environments and cross-solver policy evaluation for manipulation and locomotion.",
           ],
         },
-        tags: ["Dynamics & Contact", "System ID", "MuJoCo", "Gazebo", "Actuator Modeling"],
+        tags: ["MuJoCo", "Gazebo", "Isaac Lab", "URDF / MJCF / USD", "System ID"],
       },
       {
         id: "sim-eng",
@@ -186,22 +256,22 @@ window.SITE = {
           en: "Simulation Engineer",
         },
         summary: {
-          vi: "Thiết kế hạ tầng mô phỏng song song, tái lập được (deterministic) phục vụ kiểm thử độ bền vững: quét tham số, tiêm lỗi cảm biến/khớp, tái lập sự cố và cổng kiểm duyệt SIL/HIL trong CI/CD.",
-          en: "Build deterministic, scalable simulation infrastructure for robustness verification: parameter sweeps, sensor/actuator fault injection, failure reproduction, and automated SIL/HIL release gating.",
+          vi: "Phát triển nền tảng mô phỏng nội bộ, giao tiếp SIL/HIL, sinh dữ liệu tổng hợp và tự động hóa kiểm thử song song (quét tham số, tiêm lỗi, tái lập sự cố) trong Docker/CI.",
+          en: "Architect internal simulation platforms, SIL/HIL interfaces, synthetic data pipelines, and automated parallel verification (parameter sweeps, fault injection, deterministic replay) in Docker/CI.",
         },
         points: {
           vi: [
-            "Kiểm thử tự động chất lượng asset (mass/inertia, collision proxy, ổn định timestep) và đối chứng sai số giữa các engine.",
-            "Chạy quét tham số hàng loạt & tiêm lỗi (nhiễu/trôi IMU, trễ encoder, mất gói, suy giảm mô-men, lực đẩy ngoại lai).",
-            "Tự động xuất báo cáo pass/fail, bản đồ vùng lỗi và file log MCAP để tái lập 100% ca lỗi bằng 1 lệnh.",
+            "Nền tảng mô phỏng mô-đun tích hợp ROS 2, bộ lập kế hoạch chuyển động bên ngoài và tối ưu tốc độ chạy.",
+            "Kiểm thử tự động chất lượng asset, quét tham số & tiêm lỗi cảm biến/khớp (IMU drift, torque derating).",
+            "Cổng kiểm duyệt release-gate CI kèm file log MCAP tái lập chính xác mọi ca lỗi.",
           ],
           en: [
-            "Automated asset QA (mass/inertia, convex colliders, timestep stability) and cross-engine accuracy checks.",
-            "Batch parameter sweeps and fault injection (IMU drift, encoder lag, packet loss, torque derating, external pushes).",
-            "Automated pass/fail release reports, failure heatmaps, and one-command deterministic MCAP replays.",
+            "Modular simulation platforms integrating ROS 2, external motion planners, and runtime optimizations.",
+            "Automated asset QA, batch parameter sweeps, and sensor/actuator fault injection (IMU drift, torque derating).",
+            "Automated release-gate CI reports with deterministic MCAP failure reproduction.",
           ],
         },
-        tags: ["Parallel Sweeps", "Fault Injection", "SIL / HIL CI", "Failure Replay", "Docker"],
+        tags: ["SIL / HIL", "Synthetic Data", "Parallel Sweeps", "Fault Injection", "Docker / CI"],
       },
       {
         id: "digital-twins",
@@ -211,274 +281,375 @@ window.SITE = {
           en: "Digital Twins",
         },
         summary: {
-          vi: "Phát triển bản sao số ở cả 2 cấp độ: bản sao số đa vật lý cấp robot (cơ – điện – nhiệt – cảm biến ảo đo lực & độ bền) và bản sao số cấp nhà máy đồng bộ telemetry thời gian thực.",
-          en: "Develop digital twins at two levels: multiphysics robot twins (mechanical, electrical, thermal, virtual load sensing) and factory/workcell twins synchronized with live operational telemetry.",
+          vi: "Kết nối hiện trường nhà máy với bản sao số 3D & đa vật lý — từ khảo sát, dựng scene & animation trên Blender (tách lớp MuJoCo physics + Blender render) đến đồng bộ telemetry và bringup thực tế.",
+          en: "Bridge physical factory floors with 3D and multiphysics digital twins—from site surveys and Blender environments/animations (MuJoCo physics + Blender rendering) to live telemetry sync and hardware bringup.",
         },
         points: {
           vi: [
-            "Đa vật lý & Virtual Sensing: ước lượng lực tiếp xúc, xung lực va đập, nội lực khớp và tải nhiệt động cơ cho bài toán độ bền.",
-            "Khảo sát nhà máy → dựng môi trường & animation trên Blender → tách lớp MuJoCo/Gazebo làm physics engine và Blender làm rendering engine.",
-            "Đồng bộ telemetry độ trễ thấp (ROS 2 / MQTT / OPC UA) kèm kiểm tra vùng an toàn, cycle time và Foxglove replay.",
+            "Khảo sát nhà máy → dựng môi trường & animation Blender → tách lớp MuJoCo/Gazebo physics với Blender render.",
+            "Đa vật lý & Virtual Sensing: ước lượng lực tiếp xúc, xung lực va đập, nội lực khớp và tải nhiệt động cơ.",
+            "Đồng bộ telemetry thời gian thực (ROS 2 / MQTT / OPC UA) kèm kiểm tra vùng an toàn và Foxglove replay.",
           ],
           en: [
-            "Multiphysics & Virtual Sensing: estimate contact forces, impact loads, internal joint wrenches, and motor heating for durability.",
-            "Site survey → factory environments & animation in Blender → decoupled MuJoCo/Gazebo physics with Blender rendering.",
-            "Low-latency telemetry sync (ROS 2 / MQTT / OPC UA) with safety-zone checks, cycle-time analytics, and Foxglove replay.",
+            "Factory survey → Blender environments & animation → decoupled MuJoCo/Gazebo physics with Blender rendering.",
+            "Multiphysics & Virtual Sensing: contact forces, impact loads, internal joint wrenches, and motor thermal loading.",
+            "Live telemetry sync (ROS 2 / MQTT / OPC UA) with safety-zone checks and Foxglove replay.",
           ],
         },
-        tags: ["Multiphysics", "Virtual Sensing", "Blender + MuJoCo", "MQTT / OPC UA", "MCAP / Foxglove"],
+        tags: ["Blender + MuJoCo", "Factory Surveys", "Multiphysics", "Virtual Sensing", "Foxglove / MCAP"],
       },
     ],
   },
 
   projects: {
-    kicker: { vi: "Lộ trình dự án trọng tâm", en: "Flagship Project Roadmap" },
+    kicker: { vi: "Dự án & Lộ trình R&D", en: "Projects & R&D Roadmap" },
     title: {
-      vi: "5 dự án công khai đang xây dựng",
-      en: "Five public portfolio projects in progress",
+      vi: "Dự án đã triển khai & Lộ trình chuyên sâu",
+      en: "Shipped Projects & R&D Roadmap",
     },
     subtitle: {
-      vi: "Vì các scene nhà máy ở công ty là tài sản nội bộ, tôi xây dựng 5 dự án mã nguồn mở này tập trung vào những năng lực cốt lõi nhất của kỹ sư mô phỏng & Digital Twins: đa định dạng CAD-to-Sim, đa vật lý cơ–điện–nhiệt & virtual sensing, System ID & sim-to-sim, kiểm thử song song/tiêm lỗi CI và bản sao số nhà máy đồng bộ telemetry.",
-      en: "Because production factory scenes are proprietary, I am building these 5 open-source projects around core simulation and digital twin fundamentals: multi-format CAD-to-Sim, coupled mechanical–electrical–thermal multiphysics & virtual sensing, System ID & sim-to-sim correlation, parallel fault-injection CI, and live-telemetry factory twins.",
-    },
-    deliverablesLabel: {
-      vi: "Hạng mục kỹ thuật & đầu ra",
-      en: "Architecture & deliverables",
+      vi: "Gồm 3 dự án cá nhân đã hoàn thành (kèm mã nguồn GitHub và video demo thực tế) cùng 4 dự án mã nguồn mở chuyên sâu tôi đang triển khai cho các bài toán đa-simulator, đa vật lý và kiểm thử tự động.",
+      en: "Featuring 3 shipped projects with public GitHub repositories and real hardware/sim demo videos, alongside 4 deep-dive open-source roadmap projects covering cross-engine validation, multiphysics, and automated SIL CI.",
     },
     validationLabel: {
-      vi: "Tiêu chí kiểm chứng",
-      en: "Validation target",
+      vi: "Kết quả / Tiêu chí kiểm chứng",
+      en: "Outcome / Validation target",
     },
     repoLabel: {
-      vi: "Xem mã nguồn",
-      en: "View repository",
+      vi: "GitHub",
+      en: "GitHub",
     },
-    baselineRepoLabel: {
-      vi: "Mã nguồn nền tảng hiện tại",
-      en: "Current baseline repo",
+    demoLabel: {
+      vi: "Xem Video Demo",
+      en: "Watch Demo Video",
     },
     items: [
       {
         number: "01",
+        group: "shipped",
+        tracks: ["sim-robotics", "digital-twins"],
+        trackLabels: {
+          vi: ["Teleoperation", "Simulation Robotics"],
+          en: ["Teleoperation", "Simulation Robotics"],
+        },
+        status: "completed",
+        visual: "teleopBridge",
+        title: {
+          vi: "Robot Teleoperation với LeRobot SO-101 & Remote Network Bridge",
+          en: "Robot Teleoperation with LeRobot SO-101 & Remote Network Bridge",
+        },
+        summary: {
+          vi: "Mở rộng dự án mã nguồn mở LeRobot SO-101 teleop trong Isaac Lab, lắp ráp phần cứng leader arm thật và bổ sung cầu nối mạng độ trễ thấp cho phép điều khiển từ xa qua cloud/VPN.",
+          en: "Extended the open-source LeRobot SO-101 teleoperation stack in Isaac Lab—building the physical leader arm hardware and implementing a low-latency remote network bridge over cloud/VPN.",
+        },
+        deliverables: {
+          vi: [
+            "Lắp ráp phần cứng cánh tay chủ (leader arm) SO-101 và triển khai đồng bộ teleop vào môi trường mô phỏng.",
+            "Phát triển module Remote Leader Server & Client kèm tài liệu triển khai giúp thu thập demonstration giữa hai máy qua mạng/VPN.",
+            "Đang tiếp tục mở rộng hướng Imitation Learning và kết hợp RL + IL cho bài toán học thao tác.",
+          ],
+          en: [
+            "Built the physical SO-101 leader arm hardware and deployed real-time teleoperation into simulation.",
+            "Implemented a Remote Leader Server & Client bridge with setup guide enabling low-latency demonstration collection across machines over cloud/VPN.",
+            "Ongoing exploration into Imitation Learning and combined RL + IL policies for manipulation.",
+          ],
+        },
+        validation: {
+          vi: "Đã chạy thực tế leader arm thật điều khiển robot mô phỏng qua cầu nối mạng (có video demo & mã nguồn mở).",
+          en: "Verified real physical leader-arm control of simulated robot over network bridge (public repo & YouTube demo).",
+        },
+        tags: ["ROS 2", "Python", "LeRobot", "SO-101 Hardware", "Remote Bridge"],
+        repo: "https://github.com/dtruongthinh2409/lerobot_so101_teleop",
+        demo: "https://youtu.be/WMSg0yVE_m4",
+      },
+      {
+        number: "02",
+        group: "shipped",
+        tracks: ["sim-robotics"],
+        trackLabels: {
+          vi: ["Simulation Robotics", "Robot Learning"],
+          en: ["Simulation Robotics", "Robot Learning"],
+        },
+        status: "completed",
+        visual: "simToSim",
+        title: {
+          vi: "Franka Panda Manipulation & Reinforcement Learning (Isaac Lab)",
+          en: "Franka Panda Manipulation & Reinforcement Learning (Isaac Lab)",
+        },
+        summary: {
+          vi: "Xây dựng và huấn luyện chính sách học tăng cường cho tay máy Franka Emika Panda qua 3 tác vụ tăng dần độ khó (Reach, Lift, Stack), tập trung vào reward shaping, curriculum nhiều giai đoạn và gỡ lỗi ca gắp trượt.",
+          en: "Built and trained RL manipulation policies for the Franka Emika Panda across progressive tasks (Reach, Lift, Stack), focusing on custom reward shaping, multi-stage curriculum learning, and debugging grasp failures.",
+        },
+        deliverables: {
+          vi: [
+            "Thiết kế môi trường MDP mô-đun cho 3 tác vụ Reach, Lift và Stack với hàm thưởng tùy chỉnh và curriculum theo từng giai đoạn.",
+            "Huấn luyện bằng SKRL PPO trên GPU song song, tinh chỉnh siêu tham số và theo dõi hội tụ qua TensorBoard.",
+            "Phân tích lỗi tiếp xúc/gắp trượt, điều chỉnh không gian quan sát và bổ sung ràng buộc tăng độ ổn định; đang mở rộng đối chứng sim-to-sim sang MuJoCo.",
+          ],
+          en: [
+            "Designed modular MDP environments for Reach, Lift, and Stack with custom reward shaping and multi-stage curriculum.",
+            "Trained GPU-parallel SKRL PPO policies with hyperparameter tuning and real-time TensorBoard diagnostics.",
+            "Debugged grasp/contact failure modes via observation/reward refinements; expanding next into MuJoCo sim-to-sim correlation.",
+          ],
+        },
+        validation: {
+          vi: "Hoàn thành cả 3 tác vụ Reach, Lift, Stack kèm checkpoint và GIF demo trên GitHub.",
+          en: "Completed Reach, Lift, and Stack tasks with saved checkpoints and rollout demos on GitHub.",
+        },
+        tags: ["Isaac Lab", "Isaac Sim", "SKRL PPO", "PyTorch", "Python", "RL"],
+        repo: "https://github.com/dtruongthinh2409/franka_isaaclab",
+        demo: "",
+      },
+      {
+        number: "03",
+        group: "shipped",
+        tracks: ["sim-robotics", "sim-eng"],
+        trackLabels: {
+          vi: ["Mobile Robotics", "Gazebo & Real Hardware"],
+          en: ["Mobile Robotics", "Gazebo & Real Hardware"],
+        },
+        status: "completed",
+        visual: "lidarNav",
+        title: {
+          vi: "Robot tự hành trong nhà sử dụng LiDAR (Khóa luận Tốt nghiệp · Loại Giỏi)",
+          en: "Autonomous Indoor LiDAR Navigation Robot (Bachelor's Thesis · Grade: Good)",
+        },
+        summary: {
+          vi: "Thiết kế, mô phỏng trên Gazebo/RViz và triển khai thực tế robot di động tự hành trong nhà với SLAM thời gian thực, định vị và tránh vật cản động trên phần cứng nhúng (Jetson Nano + Arduino).",
+          en: "Designed, simulated in Gazebo/RViz, and deployed a fully autonomous indoor mobile robot featuring real-time SLAM, localization, and dynamic obstacle avoidance on embedded hardware (Jetson Nano + Arduino).",
+        },
+        deliverables: {
+          vi: [
+            "Xây dựng trọn vẹn stack điều hướng ROS gồm bản đồ hóa SLAM, định vị AMCL và lập kế hoạch đường đi tránh vật cản động.",
+            "Tích hợp phần cứng nhúng Jetson Nano + Arduino qua giao tiếp serial điều khiển động cơ, đọc encoder và dữ liệu LiDAR.",
+            "Tinh chỉnh tham số điều khiển trên Gazebo/RViz trước khi kiểm chứng chạy tự hành ngoài môi trường trong nhà thực tế.",
+          ],
+          en: [
+            "Built a complete ROS navigation stack with real-time SLAM, localization, and dynamic obstacle-avoidance path planning.",
+            "Integrated Jetson Nano and Arduino over serial communication for closed-loop motor control and LiDAR acquisition.",
+            "Tuned planner and costmap parameters in Gazebo/RViz simulation and validated on the physical robot indoors.",
+          ],
+        },
+        validation: {
+          vi: "Bảo vệ Khóa luận Tốt nghiệp xếp loại Giỏi (09/2023 – 03/2024), chạy tự hành thành công trên robot thật (có video demo).",
+          en: "Graduated Bachelor's Thesis with Grade: Good (Sep 2023 – Mar 2024); validated autonomous indoor runs on physical hardware.",
+        },
+        tags: ["ROS", "Gazebo", "RViz", "Jetson Nano", "Arduino", "LiDAR", "Python / C++"],
+        repo: "",
+        demo: "https://youtu.be/JIwFT4xEXgg",
+      },
+      {
+        number: "04",
+        group: "roadmap",
         tracks: ["sim-robotics", "sim-eng"],
         trackLabels: {
           vi: ["Simulation Robotics", "Simulation Engineering"],
           en: ["Simulation Robotics", "Simulation Engineering"],
         },
         status: "planned",
+        visual: "cadPipeline",
         title: {
           vi: "Multi-Simulator CAD-to-SimReady & Cross-Engine Validation (URDF · MJCF · SDF · OpenUSD)",
           en: "Multi-Simulator CAD-to-SimReady & Cross-Engine Validation (URDF · MJCF · SDF · OpenUSD)",
         },
         summary: {
-          vi: "Pipeline từ 1 nguồn CAD/mô tả gốc xuất đồng thời 4 định dạng chuẩn SimReady cho robot khớp nối (arm & humanoid mở) trên URDF, MJCF (MuJoCo), SDF (Gazebo) và OpenUSD, kèm CLI kiểm thử tự động xác thực đồng nhất vật lý giữa các engine.",
-          en: "A single-source CAD-to-SimReady pipeline exporting validated manipulator and open humanoid models to URDF, MJCF (MuJoCo), SDF (Gazebo), and OpenUSD, backed by an automated cross-engine physics parity suite.",
+          vi: "Mã nguồn hóa kinh nghiệm chuyển CAD sang SimReady thành pipeline 1 nguồn xuất đồng thời 4 định dạng (URDF, MJCF, SDF, OpenUSD) kèm CLI pytest kiểm tra quán tính, tự va chạm và đối chứng đáp ứng khớp giữa MuJoCo, Gazebo và PhysX.",
+          en: "Open-sourcing a single-source CAD-to-SimReady pipeline exporting validated robot models to URDF, MJCF, SDF, and OpenUSD, backed by a pytest validator verifying inertia, self-collisions, and cross-engine step-response parity.",
         },
         deliverables: {
           vi: [
-            "Xử lý CAD-to-Sim bằng Blender (bpy): làm sạch mesh hiển thị, dựng vật liệu PBR, tạo convex collision proxy, tính khối lượng & tensor quán tính và chuẩn hóa hệ trục tọa độ.",
-            "Xuất đồng bộ 4 định dạng chuẩn: URDF/Xacro (ROS 2), MJCF (MuJoCo), SDF (Gazebo) và OpenUSD phân lớp (geometry, physics, materials, sensors).",
-            "Bộ kiểm thử tự động (pytest): phát hiện tensor quán tính không xác định dương, tự va chạm ở tư thế nghỉ, sai lệch giới hạn khớp và so sánh step-response + rơi tiếp xúc giữa MuJoCo, Gazebo và PhysX.",
+            "Xử lý CAD-to-Sim bằng Blender (bpy): làm sạch mesh, vật liệu PBR, convex collision proxy và chuẩn hóa cây khớp.",
+            "Xuất đồng bộ 4 định dạng SimReady: URDF/Xacro, MJCF (MuJoCo), SDF (Gazebo) và OpenUSD phân lớp.",
+            "CLI pytest kiểm tra ma trận quán tính, tự va chạm ở tư thế nghỉ và đối chứng sai số động lực học giữa 3 engine.",
           ],
           en: [
-            "CAD-to-Sim processing via Blender (bpy): visual mesh cleanup, PBR materials, convex collision decomposition, mass/inertia computation, and kinematic frame alignment.",
-            "Unified export to 4 targets: URDF/Xacro (ROS 2), MJCF (MuJoCo), SDF (Gazebo), and layered OpenUSD (geometry, physics, materials, sensors).",
-            "Automated pytest suite flagging non-PD inertia tensors, rest-pose self-collisions, joint limit mismatches, and step-response/contact drift across MuJoCo, Gazebo, and PhysX.",
+            "Automated Blender (bpy) CAD prep: mesh cleanup, PBR materials, convex collision decomposition, and kinematic alignment.",
+            "Unified export to URDF/Xacro, MJCF (MuJoCo), SDF (Gazebo), and layered OpenUSD.",
+            "Automated pytest suite verifying PD inertia tensors, rest-pose collisions, and dynamics parity across 3 engines.",
           ],
         },
         validation: {
-          vi: "100% asset vượt qua validator cho cả 4 định dạng; sai số khớp tĩnh < 0.5° cùng biểu đồ so sánh sai lệch động lực học và Real-Time Factor giữa 3 physics engine.",
-          en: "100% pass rate across all 4 format validators; steady-state joint tracking error < 0.5° with quantitative dynamics and Real-Time Factor comparisons across 3 engines.",
+          vi: "Mục tiêu: 100% asset vượt qua validator cho cả 4 định dạng; sai lệch khớp tĩnh < 0.5° giữa MuJoCo, Gazebo và PhysX.",
+          en: "Target: 100% pass rate across all 4 format validators; steady-state joint error < 0.5° across MuJoCo, Gazebo, and PhysX.",
         },
-        tags: ["CAD → Sim", "URDF / Xacro", "MJCF (MuJoCo)", "SDF (Gazebo)", "OpenUSD", "pytest"],
+        tags: ["CAD → Sim", "Blender (bpy)", "URDF", "MJCF", "SDF", "OpenUSD", "pytest"],
         repo: "",
+        demo: "",
       },
       {
-        number: "02",
+        number: "05",
+        group: "roadmap",
         tracks: ["digital-twins", "sim-robotics"],
         trackLabels: {
           vi: ["Digital Twins", "Simulation Robotics"],
           en: ["Digital Twins", "Simulation Robotics"],
         },
         status: "planned",
+        visual: "multiphysics",
         title: {
           vi: "Multiphysics Actuator & Virtual Sensing Digital Twin (Mechanical · Electrical · Thermal)",
           en: "Multiphysics Actuator & Virtual Sensing Digital Twin (Mechanical · Electrical · Thermal)",
         },
         summary: {
-          vi: "Xây dựng module đa vật lý ghép nối cơ – điện – nhiệt cho khớp truyền động robot trên MuJoCo (Python/C++), kết hợp bộ cảm biến ảo (Virtual Sensing) ước lượng lực tiếp xúc, xung lực va đập, nội lực khớp và biên nhiệt phục vụ kiểm chứng độ bền (durability).",
-          en: "A MuJoCo-based coupled mechanical–electrical–thermal actuator library (Python/C++) paired with a Virtual Sensing pipeline estimating contact forces, impact loads, internal joint wrenches, and thermal margins for durability validation.",
+          vi: "Thư viện đa vật lý cơ – điện – nhiệt cho khớp truyền động robot trên MuJoCo (Python/C++) kết hợp Virtual Sensing ước lượng lực tiếp xúc, xung lực va đập, nội lực khớp và biên nhiệt phục vụ đánh giá độ bền.",
+          en: "A MuJoCo-based coupled mechanical–electrical–thermal actuator module (Python/C++) paired with Virtual Sensing estimators for contact forces, impact peaks, internal joint wrenches, and thermal durability.",
         },
         deliverables: {
           vi: [
-            "Mô hình truyền động đa vật lý: đường đặc tính mô-men–tốc độ, giới hạn dòng/áp động cơ (V = IR + Ke·ω), tổn hao đồng/sắt, ma sát hộp số và phương trình nhiệt bậc 1–2 kèm cơ chế tự động giảm mô-men khi quá nhiệt (thermal derating).",
-            "Bộ Virtual Sensing ước lượng các đại lượng khó gắn cảm biến thật: xung lực tiếp đất/va chạm (impact peak), nội lực phản tác dụng tại khớp (internal joint wrench), mô-men RMS và công suất điện tiêu thụ.",
-            "Báo cáo độ bền & độ tin cậy tự động (durability report): nhận diện khớp nóng nhất, chu kỳ quá tải và thời gian vận hành an toàn qua các bài test đi bộ, nâng tải nặng và phục hồi cân bằng.",
+            "Mô hình khớp truyền động đa vật lý: đường đặc tính mô-men–tốc độ, giới hạn dòng/áp (V = IR + Ke·ω), tổn hao đồng/sắt và phương trình nhiệt kèm thermal derating.",
+            "Virtual Sensing ước lượng xung lực va chạm (impact peak), nội lực khớp (internal wrench), mô-men RMS và công suất tiêu thụ.",
+            "Báo cáo độ bền tự động nhận diện khớp quá nhiệt và biên vận hành an toàn dưới tải nặng / phục hồi cân bằng.",
           ],
           en: [
-            "Coupled actuator model: torque–speed envelope, voltage/current saturation (V = IR + Ke·ω), copper/core losses, gearbox friction, and lumped thermal ODE with automatic thermal torque derating.",
-            "Virtual Sensing estimators for hard-to-instrument signals: foot/end-effector impact peaks, internal joint reaction wrenches, RMS torque, and electrical power draw.",
-            "Automated durability & reliability report highlighting hottest actuators, overload duty cycles, and safe operating duration across locomotion, heavy-lift, and push-recovery runs.",
+            "Coupled actuator physics: torque–speed envelope, voltage/current limits (V = IR + Ke·ω), copper/core losses, and lumped thermal ODE with thermal derating.",
+            "Virtual Sensing for foot/end-effector impact peaks, internal joint wrenches, RMS torque, and electrical power draw.",
+            "Automated durability report identifying thermal bottlenecks and safe operating duration under heavy loads.",
           ],
         },
         validation: {
-          vi: "Đồ thị định lượng nhiệt độ cuộn dây/vỏ khớp, dòng điện đỉnh, xung lực va đập và ngưỡng suy giảm mô-men do nhiệt trong kịch bản vận hành liên tục.",
-          en: "Quantitative winding/housing temperature trajectories, peak current envelopes, impact force spikes, and thermal-derating thresholds under sustained load profiles.",
+          vi: "Mục tiêu: đồ thị định lượng nhiệt độ cuộn dây, dòng điện đỉnh, xung lực va đập và ngưỡng suy giảm mô-men do nhiệt.",
+          en: "Target: quantitative winding temperature curves, peak current envelopes, impact spikes, and thermal-derating thresholds.",
         },
         tags: ["Multiphysics", "Electrical & Thermal", "Virtual Sensing", "Durability", "MuJoCo", "Python / C++"],
         repo: "",
+        demo: "",
       },
       {
-        number: "03",
-        tracks: ["sim-robotics"],
-        trackLabels: {
-          vi: ["Simulation Robotics"],
-          en: ["Simulation Robotics"],
-        },
-        status: "in_progress",
-        title: {
-          vi: "System ID & Cross-Engine Sim-to-Sim Benchmark (MuJoCo ↔ Isaac Lab)",
-          en: "System ID & Cross-Engine Sim-to-Sim Benchmark (MuJoCo ↔ Isaac Lab)",
-        },
-        summary: {
-          vi: "Phát triển từ nền tảng thao tác Franka (franka_isaaclab) kết hợp System Identification để hiệu chuẩn tham số vật lý (ma sát, armature, giảm chấn, độ trễ truyền động) và định lượng sai lệch chuyển giao chính sách giữa 2 solver độc lập (PhysX và MuJoCo).",
-          en: "Building on the franka_isaaclab manipulation baseline with System Identification (friction, armature, joint damping, actuator lag) and cross-solver policy evaluation comparing PhysX and MuJoCo.",
-        },
-        deliverables: {
-          vi: [
-            "Nền tảng hiện có: 3 tác vụ Reach, Lift, Stack cho Franka Emika Panda huấn luyện bằng SKRL PPO.",
-            "Bộ công cụ System Identification: tối ưu tham số tiếp xúc, quán tính phản ánh (armature), giảm chấn và độ trễ điều khiển khớp khớp với quỹ đạo chuẩn/thực nghiệm.",
-            "Cầu đối chứng Sim-to-Sim chạy cùng checkpoint policy trên MuJoCo (MJCF) để đo độ sụt giảm tỷ lệ thành công, sai số quỹ đạo và sai lệch lực tiếp xúc trước/sau hiệu chuẩn.",
-          ],
-          en: [
-            "Existing baseline: Franka Emika Panda Reach, Lift, and Stack tasks trained with SKRL PPO.",
-            "System Identification toolkit fitting contact friction, reflected inertia (armature), damping, and actuator latency against reference trajectories.",
-            "Cross-engine Sim-to-Sim harness evaluating the same policy checkpoint in MuJoCo (MJCF) to measure success-rate drop, tracking RMSE, and contact-force error before/after calibration.",
-          ],
-        },
-        validation: {
-          vi: "Bảng đối chứng định lượng RMSE quỹ đạo, sai lệch lực tiếp xúc và tỷ lệ hoàn thành tác vụ giữa 2 solver trước và sau System ID + Domain Randomization.",
-          en: "Quantitative ablation of trajectory RMSE, contact-force error, and task success rate across both solvers before and after System ID and Domain Randomization.",
-        },
-        tags: ["System ID", "Sim-to-Sim", "MuJoCo (MJCF)", "Isaac Lab", "PyTorch"],
-        repo: "https://github.com/dtruongthinh2409/franka_isaaclab",
-        isBaselineRepo: true,
-      },
-      {
-        number: "04",
+        number: "06",
+        group: "roadmap",
         tracks: ["sim-eng", "sim-robotics"],
         trackLabels: {
           vi: ["Simulation Engineering", "Simulation Robotics"],
           en: ["Simulation Engineering", "Simulation Robotics"],
         },
         status: "planned",
+        visual: "faultHeatmap",
         title: {
           vi: "Parallel Robustness, Fault-Injection & Release-Gate SIL CI (MuJoCo · Gazebo)",
           en: "Parallel Robustness, Fault-Injection & Release-Gate SIL CI (MuJoCo · Gazebo)",
         },
         summary: {
-          vi: "Nền tảng kiểm thử mô phỏng song song không cần phần cứng chuyên biệt (chạy nhẹ trong Docker / GitHub Actions với MuJoCo & Gazebo): quét hàng trăm tổ hợp tham số, tiêm lỗi cảm biến/actuator và tự động quyết định pass/fail cho mỗi bản phát hành điều khiển.",
-          en: "A lightweight, containerized parallel simulation CI platform (MuJoCo & Gazebo in Docker / GitHub Actions) running parameter sweeps, sensor/actuator fault injection, and automated pass/fail release gating.",
+          vi: "Nền tảng kiểm thử mô phỏng song song chạy nhẹ trong Docker / GitHub Actions với MuJoCo & Gazebo: quét hàng trăm tổ hợp tham số, tiêm lỗi cảm biến/khớp và tự động chặn regression kèm tái lập sự cố từ MCAP.",
+          en: "A lightweight Docker / GitHub Actions parallel simulation CI suite (MuJoCo & Gazebo) running parameter sweeps, sensor/actuator fault injection, pass/fail release gating, and deterministic MCAP failure replays.",
         },
         deliverables: {
           vi: [
-            "Runner mô phỏng song song chạy parameter sweep (khối lượng tải, ma sát sàn, độ dốc, xung lực đẩy ngoại lai) trên MuJoCo / Gazebo chế độ headless.",
-            "Module tiêm lỗi (Fault Injection): nhiễu/trôi IMU, trễ encoder, mất gói truyền thông, suy giảm 30–50% mô-men khớp bất kỳ để phát hiện sớm vùng mất ổn định của bộ điều khiển.",
-            "Báo cáo Release-Gate CI (HTML/JSON + heatmap tỷ lệ vượt qua theo từng dải tham số) kèm file MCAP + seed để tái lập chính xác mọi ca lỗi trên máy dev chỉ bằng 1 lệnh.",
+            "Runner headless song song quét khối lượng tải, ma sát sàn, độ dốc và xung lực đẩy ngoại lai.",
+            "Module Fault Injection: nhiễu/trôi IMU, trễ encoder, mất gói và suy giảm 30–50% mô-men khớp bất kỳ.",
+            "Báo cáo Release-Gate CI (HTML/JSON + heatmap vùng lỗi) kèm file MCAP + seed tái lập 100% ca lỗi bằng 1 lệnh.",
           ],
           en: [
-            "Headless parallel runner sweeping payload mass, floor friction, terrain slope, and external push disturbances across MuJoCo and Gazebo.",
-            "Configurable Fault-Injection suite (IMU bias/drift, encoder lag, packet drops, 30–50% joint torque derating) exposing controller stability margins.",
-            "Automated Release-Gate CI dashboard (HTML/JSON + robustness heatmaps) exporting MCAP recordings and seeds for one-command failure reproduction.",
+            "Headless parallel runner sweeping payload mass, floor friction, slope, and external push disturbances.",
+            "Fault-Injection suite covering IMU bias/drift, encoder lag, packet loss, and 30–50% joint torque derating.",
+            "Release-Gate CI dashboard (HTML/JSON + robustness heatmaps) exporting MCAP logs and seeds for 1-command replay.",
           ],
         },
         validation: {
-          vi: "Tự động chạy > 200 kịch bản sweep & fault-injection trong CI; chặn regression tự động theo ngưỡng pass/fail và tái lập 100% các ca lỗi từ seed + MCAP.",
-          en: "Automated CI execution of 200+ sweep and fault-injection trials with strict pass/fail gating and 100% deterministic failure replay from seed + MCAP.",
+          vi: "Mục tiêu: tự động chạy > 200 kịch bản trong CI; ngưỡng pass/fail rõ ràng và tái lập 100% ca lỗi từ seed + MCAP.",
+          en: "Target: 200+ automated CI sweep and fault trials with strict pass/fail gating and bit-accurate MCAP replay.",
         },
         tags: ["Parallel Simulation", "Fault Injection", "MuJoCo", "Gazebo", "SIL CI", "MCAP / Docker"],
         repo: "",
+        demo: "",
       },
       {
-        number: "05",
+        number: "07",
+        group: "roadmap",
         tracks: ["digital-twins", "sim-eng"],
         trackLabels: {
           vi: ["Digital Twins", "Simulation Engineering"],
           en: ["Digital Twins", "Simulation Engineering"],
         },
         status: "planned",
+        visual: "blenderMujoco",
         title: {
-          vi: "Factory Digital Twin: MuJoCo/Gazebo Physics + Blender Rendering & Live Telemetry",
-          en: "Factory Digital Twin: MuJoCo/Gazebo Physics + Blender Rendering & Live Telemetry",
+          vi: "Factory Digital Twin: MuJoCo Physics + Blender Rendering & Live Telemetry",
+          en: "Factory Digital Twin: MuJoCo Physics + Blender Rendering & Live Telemetry",
         },
         summary: {
-          vi: "Bản sao số nhà máy & trạm robot đóng gói theo đúng quy trình khảo sát thực tế → dựng scene & animation trên Blender → tách lớp MuJoCo/Gazebo chạy vật lý (gói bàn giao ROS 2 cho đội thuật toán) còn Blender (bpy / Cycles / Eevee) đảm nhiệm dựng hình chân thực, kèm đồng bộ telemetry thời gian thực và replay trên Foxglove.",
-          en: "An end-to-end factory and workcell digital twin—built in Blender for realistic environments and animations, decoupled into MuJoCo/Gazebo physics worlds (with a turnkey ROS 2 handoff kit) driven back into Blender (bpy / Cycles / Eevee) for photorealistic demos, live telemetry sync, and Foxglove replay.",
+          vi: "Đóng gói quy trình tách lớp MuJoCo (physics) + Blender (rendering & animation) thành bộ mã nguồn mở: dựng scene nhà máy trên Blender, chạy vật lý trên MuJoCo/Gazebo, đồng bộ ROS 2/MQTT và tua lại sự cố trên Foxglove.",
+          en: "Open-sourcing a decoupled factory digital twin: Blender environments and animations paired with MuJoCo/Gazebo physics worlds, a bpy rendering bridge, live ROS 2 / MQTT telemetry sync, and Foxglove replay.",
         },
         deliverables: {
           vi: [
-            "Dựng môi trường nhà máy, ánh sáng công nghiệp, vật liệu PBR và animation dây chuyền trên Blender; xuất tự động cảnh vật lý gọn nhẹ sang MJCF (MuJoCo), SDF (Gazebo) và OpenUSD cho đội thuật toán.",
-            "Cầu đồng bộ MuJoCo → Blender (bpy): phát lại quỹ đạo vật lý và tiếp xúc từ MuJoCo trực tiếp vào Blender (Eevee/Cycles) để render video demo khách hàng và xuất dữ liệu ảnh RGB/depth/segmentation có nhãn.",
-            "Lớp đồng bộ telemetry thời gian thực (ROS 2 / MQTT / OPC UA) kết hợp kiểm tra vùng an toàn, đo cycle time và ghi log MCAP để tua lại sự cố trên Foxglove.",
+            "Dựng môi trường nhà máy, ánh sáng PBR và animation dây chuyền trên Blender; tự động xuất scene vật lý sang MJCF / SDF.",
+            "Cầu MuJoCo → Blender (bpy) render video demo Eevee/Cycles 60 FPS và xuất ảnh RGB/depth/segmentation từ quỹ đạo vật lý.",
+            "Đồng bộ telemetry thời gian thực (ROS 2 / MQTT / OPC UA), kiểm tra vùng an toàn, cycle time và ghi log MCAP.",
           ],
           en: [
-            "Author the factory environment, industrial lighting, PBR materials, and line animations in Blender; auto-export lightweight physics worlds to MJCF (MuJoCo), SDF (Gazebo), and OpenUSD for algorithm handoff.",
-            "MuJoCo → Blender (bpy) rendering bridge driving photorealistic Eevee/Cycles demo renders and annotated RGB/depth/segmentation exports directly from MuJoCo physics rollouts.",
-            "Time-synchronized telemetry bridge (ROS 2 / MQTT / OPC UA) with safety-zone clearance checks, cycle-time analytics, and MCAP / Foxglove incident replay.",
+            "Author factory environments, PBR lighting, and line animations in Blender with automated MJCF / SDF physics export.",
+            "MuJoCo → Blender (bpy) bridge rendering 60 FPS Eevee/Cycles demos and annotated RGB/depth/segmentation frames.",
+            "Time-synchronized ROS 2 / MQTT / OPC UA telemetry sync with safety-zone alerts, cycle-time metrics, and Foxglove replay.",
           ],
         },
         validation: {
-          vi: "Đồng bộ pose chính xác 1:1 giữa MuJoCo physics và Blender render ở 60 FPS; đội thuật toán chạy được ROS 2 bằng 1 lệnh Docker; độ trễ telemetry < 50 ms và phát lại 100% khung hình từ MCAP.",
-          en: "1:1 pose fidelity between MuJoCo physics and Blender renders at 60 FPS; one-command Docker ROS 2 handoff; < 50 ms telemetry latency and bit-accurate MCAP replay.",
+          vi: "Mục tiêu: đồng bộ pose 1:1 giữa MuJoCo & Blender ở 60 FPS; độ trễ telemetry < 50 ms và phát lại 100% từ MCAP.",
+          en: "Target: 1:1 pose sync between MuJoCo and Blender at 60 FPS; < 50 ms telemetry latency and bit-accurate MCAP replay.",
         },
-        tags: ["Blender (bpy / Cycles)", "MuJoCo Physics", "Gazebo SDF", "ROS 2", "MQTT / OPC UA", "MCAP / Foxglove"],
+        tags: ["Blender (bpy / Cycles)", "MuJoCo Physics", "Gazebo SDF", "ROS 2", "MQTT / OPC UA", "Foxglove"],
         repo: "",
+        demo: "",
       },
     ],
   },
 
   education: {
     kicker: { vi: "Học vấn", en: "Education" },
-    title: { vi: "Học vấn", en: "Education" },
-    items: [],
-  },
-
-  writing: {
-    kicker: { vi: "Bài viết", en: "Writing" },
-    title: { vi: "Ghi chú kỹ thuật", en: "Engineering notes" },
-    items: [],
+    title: { vi: "Đào tạo & Nền tảng kỹ thuật", en: "Education" },
+    items: [
+      {
+        school: {
+          vi: "Đại học Tôn Đức Thắng",
+          en: "Ton Duc Thang University",
+        },
+        degree: {
+          vi: "Kỹ sư Kỹ thuật Điện tử – Viễn thông",
+          en: "Bachelor of Engineering — Electronics & Telecommunications",
+        },
+        dates: { vi: "09/2019 — 03/2024", en: "Sep 2019 — Mar 2024" },
+        gpa: "GPA: 8.07 / 10",
+        detail: {
+          vi: "Khóa luận Tốt nghiệp xếp loại Giỏi: Robot tự hành trong nhà sử dụng LiDAR (ROS, SLAM, Gazebo/RViz, Jetson Nano, Arduino).",
+          en: "Bachelor's Thesis (Grade: Good): Autonomous Indoor LiDAR Navigation Robot (ROS, SLAM, Gazebo/RViz, Jetson Nano, Arduino).",
+        },
+        courses: {
+          vi: ["Hệ thống điều khiển", "Hệ thống nhúng", "Robotics", "Thị giác máy tính"],
+          en: ["Control Systems", "Embedded Systems", "Robotics", "Computer Vision"],
+        },
+      },
+    ],
   },
 
   skills: {
     kicker: { vi: "Hệ sinh thái kỹ thuật", en: "Technical Stack" },
     title: {
-      vi: "Đa nền tảng mô phỏng, đa vật lý & kiểm chứng",
-      en: "Multi-simulator, multiphysics & validation stack",
+      vi: "Kỹ năng chuyên môn & công cụ",
+      en: "Technical Skills & Toolchain",
     },
     groups: [
       {
-        title: { vi: "Simulators & Động lực học", en: "Simulators & Dynamics" },
-        items: ["MuJoCo", "Gazebo", "Isaac Sim / Isaac Lab", "Rigid-Body & Contact Physics", "Solver & Timestep Tuning"],
+        title: { vi: "Mô phỏng & Digital Twins", en: "Simulation & Digital Twins" },
+        items: ["MuJoCo (MJCF)", "Gazebo (SDF)", "Isaac Sim / Isaac Lab (OpenUSD)", "URDF / Xacro", "SIL Testing"],
       },
       {
-        title: { vi: "3D, Rendering & Asset Formats", en: "3D, Rendering & Asset Formats" },
-        items: ["Blender (bpy / Cycles / Eevee)", "3D Environment & Animation", "URDF / Xacro", "MJCF", "SDF", "OpenUSD / SimReady"],
+        title: { vi: "Cảnh 3D, Assets & CAD", en: "3D Scenes, Assets & CAD" },
+        items: ["Blender (PBR, Lighting, Animation, bpy)", "FreeCAD", "Sim-Ready Assets", "Physics & Collision Setup"],
       },
       {
-        title: { vi: "Đa vật lý & Cảm biến ảo", en: "Multiphysics & Virtual Sensing" },
-        items: ["Actuator Modeling (Mech/Elec)", "Thermal Modeling & Derating", "Contact & Impact Loads", "Internal Joint Wrenches", "System Identification"],
+        title: { vi: "Robotics & Tự hành", en: "Robotics & Autonomy" },
+        items: ["ROS / ROS 2 (OmniGraph Bridge, TF)", "SLAM", "Nav2", "MoveIt 2", "Sensor Fusion", "RViz / RViz2"],
       },
       {
-        title: { vi: "Digital Twins & Middleware", en: "Digital Twins & Middleware" },
-        items: ["ROS 2", "Nav2 / MoveIt 2", "Factory Survey → Scene", "MQTT / OPC UA", "MCAP / Foxglove"],
+        title: { vi: "Cảm biến ảo, AI & Dữ liệu", en: "Sensor Sim, AI & Data" },
+        items: ["MuJoCo RGB-D Sensor Plugin", "Synthetic Data Generation", "RL (PPO / SKRL)", "PyTorch"],
       },
       {
-        title: { vi: "Kiểm thử song song & Học Robot", en: "Parallel Testing & Robot Learning" },
-        items: ["Parameter Sweeps", "Fault Injection", "SIL / HIL Release Validation", "PyTorch / SKRL", "Domain Randomization"],
+        title: { vi: "Lập trình & Hạ tầng", en: "Programming & Infrastructure" },
+        items: ["Python", "C / C++", "Linux (Ubuntu)", "Git", "Docker", "pytest / CI"],
       },
       {
-        title: { vi: "Lập trình & Tự động hóa CI/CD", en: "Software & CI/CD Automation" },
-        items: ["Python", "C++", "Linux (Ubuntu)", "Docker", "pytest", "GitHub Actions"],
+        title: { vi: "Phần cứng & Hiện trường", en: "Hardware & Field Engineering" },
+        items: ["Mobile Robots & Manipulators", "LiDAR (2D/3D) & IMU", "Embedded / PCB", "System Bringup", "Factory Surveys"],
       },
     ],
   },
@@ -487,8 +658,8 @@ window.SITE = {
     kicker: { vi: "Liên hệ", en: "Contact" },
     title: { vi: "Kết nối & trao đổi", en: "Get in touch" },
     body: {
-      vi: "Mở cho các cơ hội và trao đổi kỹ thuật về Simulation Robotics, Simulation Engineering, Multiphysics Robot Simulation và Digital Twins.",
-      en: "Open to roles and technical discussions around Simulation Robotics, Simulation Engineering, Multiphysics Robot Simulation, and Digital Twins.",
+      vi: "Mở cho các cơ hội và trao đổi kỹ thuật về Simulation Robotics Engineer, Simulation Engineer và Digital Twins.",
+      en: "Open to opportunities and technical conversations around Simulation Robotics Engineering, Simulation Engineering, and Digital Twins.",
     },
   },
 };
