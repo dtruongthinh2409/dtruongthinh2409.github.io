@@ -80,6 +80,13 @@ function renderNav() {
     <div class="navbar-wrapper">
       <div class="left-nav">
         <a class="brand-pill" href="#top">${esc(SITE.brand || text(SITE.name))}</a>
+        ${
+          SITE.resume
+            ? `<a class="resume-pill" href="${esc(SITE.resume)}" target="_blank" rel="noreferrer">${
+                state.lang === "vi" ? "CV" : "Resume"
+              }</a>`
+            : ""
+        }
       </div>
       <button class="menu" type="button" aria-expanded="${state.menuOpen}" aria-controls="nav-links">
         <span class="sr">${state.lang === "vi" ? "Mở menu" : "Open menu"}</span>
@@ -368,7 +375,13 @@ function renderPage() {
         <p class="hero-summary">${esc(text(SITE.intro))}</p>
         <div class="hero-actions">
           <a class="btn btn-primary" href="#projects">${esc(text(SITE.heroCta.projects))}</a>
-          <a class="btn btn-glass" href="#experience">${esc(text(SITE.heroCta.experience))}</a>
+          ${
+            SITE.resume
+              ? `<a class="btn btn-glass" href="${esc(SITE.resume)}" target="_blank" rel="noreferrer">${esc(
+                  text(SITE.heroCta.resume),
+                )}</a>`
+              : ""
+          }
           <a class="btn btn-glass" href="${esc(SITE.github)}" target="_blank" rel="noreferrer">${esc(text(SITE.heroCta.github))}</a>
         </div>
       </div>
@@ -450,6 +463,13 @@ function renderPage() {
           <p class="footer-lead">${esc(text(SITE.contact.body))}</p>
           <div class="footer-links">
             ${SITE.email ? `<a class="btn btn-primary" href="mailto:${esc(SITE.email)}">${esc(SITE.email)}</a>` : ""}
+            ${
+              SITE.resume
+                ? `<a class="btn btn-outline" href="${esc(SITE.resume)}" target="_blank" rel="noreferrer">${esc(
+                    text(SITE.heroCta.resume),
+                  )}</a>`
+                : ""
+            }
             ${SITE.linkedin ? `<a class="btn btn-outline" href="${esc(SITE.linkedin)}" target="_blank" rel="noreferrer">${esc(SITE.linkedinLabel || "LinkedIn")}</a>` : ""}
             <a class="btn btn-outline" href="${esc(SITE.github)}" target="_blank" rel="noreferrer">${esc(SITE.githubLabel)}</a>
           </div>

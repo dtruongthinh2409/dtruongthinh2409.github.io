@@ -10,6 +10,7 @@ window.SITE = {
     en: "Dang Truong Thinh",
   },
   heroImage: "", // Optional: e.g. "assets/hero-blender-render.webp"
+  resume: "assets/resume.pdf",
   email: "dtruongthinh2409@gmail.com",
   linkedin: "https://www.linkedin.com/in/dangtruongthinh",
   linkedinLabel: "linkedin.com/in/dangtruongthinh",
@@ -47,7 +48,7 @@ window.SITE = {
 
   heroCta: {
     projects: { vi: "Xem dự án", en: "Explore Projects" },
-    experience: { vi: "Kinh nghiệm", en: "Experience" },
+    resume: { vi: "Xem CV (PDF)", en: "View Resume" },
     github: { vi: "GitHub", en: "GitHub" },
   },
 
@@ -82,10 +83,9 @@ window.SITE = {
       en: "Robotics Simulation & Engineering Experience",
     },
     current: {
-      // TODO: Thay bằng tên công ty chính thức khi bạn muốn công khai
       org: {
-        vi: "Tự động hóa & Robotics Công nghiệp",
-        en: "Industrial Automation & Robotics",
+        vi: "VinRobotics",
+        en: "VinRobotics",
       },
       role: {
         vi: "Kỹ sư Tự động hóa (Mô phỏng Robotics · Toàn thời gian)",
