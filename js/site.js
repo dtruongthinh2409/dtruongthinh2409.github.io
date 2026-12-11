@@ -13,21 +13,13 @@ const navEl = document.querySelector("#nav");
 let stopHeroCanvas = null;
 let typewriterTimer = null;
 
-const EXPERIENCE_VISUALS = ["cadPipeline", "blenderMujoco"];
-const PROJECT_VISUALS = [
-  "cadPipeline",
-  "multiphysics",
-  "simToSim",
-  "faultHeatmap",
-  "blenderMujoco",
-];
 const SKILL_ICON_KEYS = [
   "simulators",
   "assets",
-  "multiphysics",
   "twins",
-  "testing",
+  "multiphysics",
   "software",
+  "testing",
 ];
 
 function esc(value) {
@@ -54,7 +46,8 @@ function applyChrome() {
   localStorage.setItem("site-lang", state.lang);
   localStorage.setItem("site-theme", state.theme);
   const role = list(SITE.roles)[0] || "";
-  document.title = role ? `${SITE.name} | ${role}` : SITE.name;
+  const fullName = text(SITE.name);
+  document.title = role ? `${fullName} | ${role}` : fullName;
 }
 
 function tagHtml(tags) {
@@ -86,7 +79,7 @@ function renderNav() {
   navEl.innerHTML = `
     <div class="navbar-wrapper">
       <div class="left-nav">
-        <a class="brand-pill" href="#top">${esc(SITE.name)}</a>
+        <a class="brand-pill" href="#top">${esc(SITE.brand || text(SITE.name))}</a>
       </div>
       <button class="menu" type="button" aria-expanded="${state.menuOpen}" aria-controls="nav-links">
         <span class="sr">${state.lang === "vi" ? "Mở menu" : "Open menu"}</span>
@@ -108,26 +101,39 @@ function renderNav() {
 }
 
 function renderProjectsList() {
-  const items = SITE.projects.items.filter(
-    (item) => state.track === "all" || (item.tracks || []).includes(state.track),
-  );
+  const items = SITE.projects.items.filter((item) => {
+    if (state.track === "all") return true;
+    if (state.track === "shipped" || state.track === "roadmap") {
+      return item.group === state.track;
+    }
+    return (item.tracks || []).includes(state.track);
+  });
 
   return items
-    .map((item) => {
-      const idx = SITE.projects.items.indexOf(item);
+    .map((item, visibleIdx) => {
       const statusKey = item.status || "planned";
       const statusText = text(SITE.statusLabels[statusKey] || SITE.statusLabels.planned);
       const trackPills = list(item.trackLabels)
         .map((label) => `<span class="eyebrow-pill">${esc(label)}</span>`)
         .join("");
-      const visualKey = PROJECT_VISUALS[idx] || "cadPipeline";
-      const reverse = idx % 2 === 1 ? "is-reversed" : "";
+      const visualKey = item.visual || "cadPipeline";
+      const reverse = visibleIdx % 2 === 1 ? "is-reversed" : "";
 
-      const repoHtml = item.repo
-        ? `<a class="btn-inline" href="${esc(item.repo)}" target="_blank" rel="noreferrer">${esc(
-            text(item.isBaselineRepo ? SITE.projects.baselineRepoLabel : SITE.projects.repoLabel),
-          )} &rarr;</a>`
-        : "";
+      const links = [];
+      if (item.repo) {
+        links.push(
+          `<a class="btn-inline" href="${esc(item.repo)}" target="_blank" rel="noreferrer">${esc(
+            text(SITE.projects.repoLabel),
+          )} &rarr;</a>`,
+        );
+      }
+      if (item.demo) {
+        links.push(
+          `<a class="btn-inline btn-demo" href="${esc(item.demo)}" target="_blank" rel="noreferrer">${esc(
+            text(SITE.projects.demoLabel),
+          )} &#9654;</a>`,
+        );
+      }
 
       return `
         <article class="showcase-card ${reverse} reveal">
@@ -149,7 +155,7 @@ function renderProjectsList() {
             </p>
             <div class="showcase-foot">
               <ul class="tags">${tagHtml(item.tags)}</ul>
-              ${repoHtml}
+              ${links.length ? `<div class="inline-links">${links.join("")}</div>` : ""}
             </div>
           </div>
         </article>`;
@@ -195,7 +201,7 @@ function startTypewriter() {
     } else {
       deleting = false;
       wordIdx = (wordIdx + 1) % roles.length;
-      typewriterTimer = window.setTimeout(tick, 260);
+      typewriterTimer = window.setTimeout(tick, 120);
     }
   }
 
@@ -241,23 +247,45 @@ function renderPage() {
     .map((pill) => `<li>${esc(pill)}</li>`)
     .join("");
 
-  const expJob = SITE.experience?.items?.[0];
-  const experienceShowcases = (expJob?.highlights || [])
+  const currentJob = SITE.experience?.current;
+  const currentShowcases = (currentJob?.highlights || [])
     .map((block, idx) => {
       const reverse = idx % 2 === 1 ? "is-reversed" : "";
-      const visualKey = EXPERIENCE_VISUALS[idx] || "cadPipeline";
+      const visualKey = block.visual || "cadPipeline";
       return `
         <article class="showcase-card ${reverse} reveal">
           <div class="showcase-media">
             ${VISUALS.mediaPanel(visualKey, block.media, esc(text(block.title)))}
           </div>
           <div class="showcase-copy">
-            <span class="eyebrow-pill">${esc(text(expJob.role))} · ${esc(text(expJob.dates))}</span>
+            <span class="eyebrow-pill">${esc(text(currentJob.dates))}</span>
             <h3>${esc(text(block.title))}</h3>
             <p class="showcase-summary">${esc(text(block.body))}</p>
             ${pointsHtml(block.points)}
             <ul class="tags">${tagHtml(block.tags)}</ul>
           </div>
+        </article>`;
+    })
+    .join("");
+
+  const prevJobs = (SITE.experience?.previous || [])
+    .map((job) => {
+      const orgTitle = esc(text(job.org));
+      const orgHtml = job.orgHref
+        ? `<a class="timeline-org-link" href="${esc(job.orgHref)}" target="_blank" rel="noreferrer">${orgTitle} &nearr;</a>`
+        : orgTitle;
+      return `
+        <article class="timeline-card reveal">
+          <div class="timeline-head">
+            <div>
+              <p class="timeline-org">${orgHtml}</p>
+              <h3>${esc(text(job.role))}</h3>
+            </div>
+            <span class="timeline-date">${esc(text(job.dates))}</span>
+          </div>
+          <p class="timeline-summary">${esc(text(job.summary))}</p>
+          ${pointsHtml(job.points)}
+          <ul class="tags">${tagHtml(job.tags)}</ul>
         </article>`;
     })
     .join("");
@@ -288,6 +316,26 @@ function renderPage() {
     )
     .join("");
 
+  const educationCards = (SITE.education?.items || [])
+    .map(
+      (edu) => `
+      <article class="edu-card reveal">
+        <div class="timeline-head">
+          <div>
+            <p class="timeline-org">${esc(text(edu.school))}</p>
+            <h3>${esc(text(edu.degree))}</h3>
+          </div>
+          <div class="edu-badges">
+            <span class="timeline-date">${esc(text(edu.dates))}</span>
+            ${edu.gpa ? `<span class="eyebrow-pill">${esc(edu.gpa)}</span>` : ""}
+          </div>
+        </div>
+        <p class="timeline-summary">${esc(text(edu.detail))}</p>
+        <ul class="tags">${tagHtml(list(edu.courses))}</ul>
+      </article>`,
+    )
+    .join("");
+
   const skills = SITE.skills.groups
     .map((group, idx) => {
       const iconKey = SKILL_ICON_KEYS[idx % SKILL_ICON_KEYS.length];
@@ -311,7 +359,7 @@ function renderPage() {
       <div class="hero-inner">
         <ul class="hero-pills">${rolePills}</ul>
         <h1 class="hero-name">
-          <span class="hero-greet">${esc(text(SITE.greeting))}</span> ${esc(SITE.name)}
+          <span class="hero-greet">${esc(text(SITE.greeting))}</span> <span class="hero-fullname">${esc(text(SITE.name))}</span>
         </h1>
         <p class="hero-role-line">
           <span>${state.lang === "vi" ? "Tôi là " : "I am a "}</span>
@@ -320,7 +368,7 @@ function renderPage() {
         <p class="hero-summary">${esc(text(SITE.intro))}</p>
         <div class="hero-actions">
           <a class="btn btn-primary" href="#projects">${esc(text(SITE.heroCta.projects))}</a>
-          <a class="btn btn-glass" href="#experience">${state.lang === "vi" ? "Kinh nghiệm thực tế" : "Current Experience"}</a>
+          <a class="btn btn-glass" href="#experience">${esc(text(SITE.heroCta.experience))}</a>
           <a class="btn btn-glass" href="${esc(SITE.github)}" target="_blank" rel="noreferrer">${esc(text(SITE.heroCta.github))}</a>
         </div>
       </div>
@@ -331,15 +379,23 @@ function renderPage() {
 
     <div class="page-body">
       ${
-        expJob
+        currentJob
           ? `<section class="section" id="experience">
         <div class="section-head reveal">
           <p class="section-kicker">${esc(text(SITE.experience.kicker))}</p>
           <h2>${esc(text(SITE.experience.title))}</h2>
-          <p class="section-accent">${esc(text(expJob.org))} · ${esc(text(expJob.dates))}</p>
-          <p class="section-lead">${esc(text(expJob.summary))}</p>
+          <p class="section-accent">${esc(text(currentJob.org))} · ${esc(text(currentJob.role))}</p>
+          <p class="section-lead">${esc(text(currentJob.summary))}</p>
         </div>
-        <div class="showcase-stack">${experienceShowcases}</div>
+        <div class="showcase-stack">${currentShowcases}</div>
+        ${
+          prevJobs
+            ? `<div class="sub-block">
+          <p class="sub-block-label">${esc(text(SITE.experience.previousTitle))}</p>
+          <div class="timeline-stack">${prevJobs}</div>
+        </div>`
+            : ""
+        }
       </section>`
           : ""
       }
@@ -359,13 +415,25 @@ function renderPage() {
           <h2>${esc(text(SITE.projects.title))}</h2>
           <p class="section-lead">${esc(text(SITE.projects.subtitle))}</p>
         </div>
-        <div class="filters" role="group" aria-label="Filter projects by track">
+        <div class="filters" role="group" aria-label="Filter projects">
           ${filters}
         </div>
         <div class="showcase-stack" id="project-list">
           ${renderProjectsList()}
         </div>
       </section>
+
+      ${
+        educationCards
+          ? `<section class="section" id="education">
+        <div class="section-head reveal">
+          <p class="section-kicker">${esc(text(SITE.education.kicker))}</p>
+          <h2>${esc(text(SITE.education.title))}</h2>
+        </div>
+        <div class="timeline-stack">${educationCards}</div>
+      </section>`
+          : ""
+      }
 
       <section class="section" id="skills">
         <div class="section-head reveal">
@@ -382,10 +450,10 @@ function renderPage() {
           <p class="footer-lead">${esc(text(SITE.contact.body))}</p>
           <div class="footer-links">
             ${SITE.email ? `<a class="btn btn-primary" href="mailto:${esc(SITE.email)}">${esc(SITE.email)}</a>` : ""}
-            ${SITE.linkedin ? `<a class="btn btn-outline" href="${esc(SITE.linkedin)}" target="_blank" rel="noreferrer">LinkedIn</a>` : ""}
-            <a class="btn btn-primary" href="${esc(SITE.github)}" target="_blank" rel="noreferrer">${esc(SITE.githubLabel)}</a>
+            ${SITE.linkedin ? `<a class="btn btn-outline" href="${esc(SITE.linkedin)}" target="_blank" rel="noreferrer">${esc(SITE.linkedinLabel || "LinkedIn")}</a>` : ""}
+            <a class="btn btn-outline" href="${esc(SITE.github)}" target="_blank" rel="noreferrer">${esc(SITE.githubLabel)}</a>
           </div>
-          <p class="footer-copy">&copy; ${new Date().getFullYear()} ${esc(SITE.name)} · Simulation Robotics &amp; Digital Twins</p>
+          <p class="footer-copy">&copy; ${new Date().getFullYear()} ${esc(text(SITE.name))} · Robotics Simulation &amp; Digital Twins</p>
         </div>
       </footer>
     </div>
