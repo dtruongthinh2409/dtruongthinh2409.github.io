@@ -315,6 +315,125 @@ window.VISUALS = {
           <text x="517" y="357" text-anchor="middle" fill="#7dd3fc" font-family="JetBrains Mono, monospace" font-size="10.5">SEED + MCAP REPLAY</text>
         </svg>`;
     },
+
+    mujocoRgbd() {
+      return `
+        <svg class="schematic" viewBox="0 0 640 400" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="MuJoCo RGB-D Plugin and Blender Digital Twin">
+          <rect width="640" height="400" fill="#0b1220"/>
+          <text x="28" y="34" fill="#94a3b8" font-family="JetBrains Mono, monospace" font-size="11" letter-spacing="1.4">MUJOCO RGB-D PLUGIN // MULTI-CAMERA SYNTHETIC DATA</text>
+
+          <!-- 3 Stream Panels: RGB, Depth, Segmentation -->
+          <g font-family="JetBrains Mono, monospace">
+            <rect x="28" y="56" width="184" height="196" rx="14" fill="#0f172a" stroke="#38bdf8" stroke-width="1.4"/>
+            <text x="42" y="80" fill="#38bdf8" font-size="10.5" font-weight="600">RGB STREAM</text>
+            <rect x="42" y="96" width="156" height="114" rx="8" fill="#17253d"/>
+            <rect x="64" y="138" width="44" height="44" rx="6" fill="#f97316"/>
+            <circle cx="144" cy="154" r="22" fill="#38bdf8"/>
+            <text x="42" y="234" fill="#94a3b8" font-size="9.5">Calibrated Intrinsics</text>
+
+            <rect x="228" y="56" width="184" height="196" rx="14" fill="#0f172a" stroke="#a78bfa" stroke-width="1.4"/>
+            <text x="242" y="80" fill="#c4b5fd" font-size="10.5" font-weight="600">DEPTH MAP (m)</text>
+            <rect x="242" y="96" width="156" height="114" rx="8" fill="#1a1430"/>
+            <rect x="264" y="138" width="44" height="44" rx="6" fill="#c4b5fd" fill-opacity="0.85"/>
+            <circle cx="344" cy="154" r="22" fill="#818cf8" fill-opacity="0.55"/>
+            <text x="242" y="234" fill="#94a3b8" font-size="9.5">Metric Depth + Pose Sync</text>
+
+            <rect x="428" y="56" width="184" height="196" rx="14" fill="#0f172a" stroke="#34d399" stroke-width="1.4"/>
+            <text x="442" y="80" fill="#6ee7b7" font-size="10.5" font-weight="600">SEGMENTATION</text>
+            <rect x="442" y="96" width="156" height="114" rx="8" fill="#0e2220"/>
+            <rect x="464" y="138" width="44" height="44" rx="6" fill="#10b981"/>
+            <circle cx="544" cy="154" r="22" fill="#fbbf24"/>
+            <text x="442" y="234" fill="#94a3b8" font-size="9.5">Instance &amp; Semantic Masks</text>
+          </g>
+
+          <!-- Bottom pipeline bar -->
+          <rect x="28" y="272" width="584" height="100" rx="14" fill="#111c33" stroke="rgba(251,146,60,0.4)"/>
+          <text x="46" y="302" fill="#fb923c" font-family="JetBrains Mono, monospace" font-size="11" font-weight="600">BLENDER 3D TWIN + FIELD SURVEY → MECHANICAL CAD → HARDWARE BRINGUP</text>
+          <text x="46" y="328" fill="#cbd5e1" font-family="JetBrains Mono, monospace" font-size="10">TF Frame Alignment (Optical ↔ World) · Multi-Camera Rig · FreeCAD Verification</text>
+          <text x="46" y="352" fill="#6ee7b7" font-family="JetBrains Mono, monospace" font-size="10">Production Inspection · Dual-Arm Mobile Manipulation · AI Vision Datasets</text>
+        </svg>`;
+    },
+
+    teleopBridge() {
+      return `
+        <svg class="schematic" viewBox="0 0 640 400" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="LeRobot SO-101 Remote Network Teleoperation">
+          <rect width="640" height="400" fill="#0b1220"/>
+          <text x="28" y="34" fill="#94a3b8" font-family="JetBrains Mono, monospace" font-size="11" letter-spacing="1.4">LEROBOT SO-101 // PHYSICAL LEADER ↔ REMOTE SIM BRIDGE</text>
+
+          <!-- Physical Leader Arm -->
+          <rect x="28" y="76" width="212" height="220" rx="16" fill="#0f172a" stroke="#fb923c" stroke-width="1.6"/>
+          <text x="134" y="106" text-anchor="middle" fill="#fb923c" font-family="JetBrains Mono, monospace" font-size="11" font-weight="600">PHYSICAL LEADER ARM</text>
+          <g transform="translate(134,218)" stroke="#fdba74" stroke-width="4" fill="none" stroke-linecap="round">
+            <rect x="-24" y="16" width="48" height="14" rx="4" fill="#1e293b" stroke-width="1.5"/>
+            <line x1="0" y1="16" x2="-28" y2="-32"/>
+            <line x1="-28" y1="-32" x2="24" y2="-66"/>
+            <line x1="24" y1="-66" x2="48" y2="-40"/>
+            <circle cx="0" cy="16" r="5" fill="#fb923c" stroke="none"/>
+            <circle cx="-28" cy="-32" r="5" fill="#fb923c" stroke="none"/>
+            <circle cx="24" cy="-66" r="5" fill="#fb923c" stroke="none"/>
+          </g>
+          <text x="134" y="276" text-anchor="middle" fill="#94a3b8" font-family="JetBrains Mono, monospace" font-size="9.5">SO-101 Hardware · Joint Encoders</text>
+
+          <!-- Network Bridge -->
+          <rect x="262" y="144" width="116" height="84" rx="14" fill="#132038" stroke="#38bdf8" stroke-width="1.5"/>
+          <text x="320" y="176" text-anchor="middle" fill="#38bdf8" font-family="JetBrains Mono, monospace" font-size="10.5" font-weight="600">NET BRIDGE</text>
+          <text x="320" y="198" text-anchor="middle" fill="#cbd5e1" font-family="JetBrains Mono, monospace" font-size="9.5">Cloud / VPN</text>
+          <text x="320" y="214" text-anchor="middle" fill="#6ee7b7" font-family="JetBrains Mono, monospace" font-size="9">Low Latency</text>
+          <line x1="240" y1="186" x2="262" y2="186" stroke="#38bdf8" stroke-width="2"/>
+          <line x1="378" y1="186" x2="400" y2="186" stroke="#38bdf8" stroke-width="2"/>
+
+          <!-- Remote Sim Follower -->
+          <rect x="400" y="76" width="212" height="220" rx="16" fill="#0f172a" stroke="#34d399" stroke-width="1.6"/>
+          <text x="506" y="106" text-anchor="middle" fill="#34d399" font-family="JetBrains Mono, monospace" font-size="11" font-weight="600">SIM FOLLOWER + RL/IL</text>
+          <g transform="translate(506,218)" stroke="#6ee7b7" stroke-width="4" fill="none" stroke-linecap="round">
+            <rect x="-24" y="16" width="48" height="14" rx="4" fill="#1e293b" stroke-width="1.5"/>
+            <line x1="0" y1="16" x2="-28" y2="-32"/>
+            <line x1="-28" y1="-32" x2="24" y2="-66"/>
+            <line x1="24" y1="-66" x2="48" y2="-40"/>
+            <circle cx="0" cy="16" r="5" fill="#34d399" stroke="none"/>
+            <circle cx="-28" cy="-32" r="5" fill="#34d399" stroke="none"/>
+            <circle cx="24" cy="-66" r="5" fill="#34d399" stroke="none"/>
+          </g>
+          <text x="506" y="276" text-anchor="middle" fill="#94a3b8" font-family="JetBrains Mono, monospace" font-size="9.5">Isaac Lab · Demo Recording</text>
+
+          <rect x="28" y="320" width="584" height="48" rx="12" fill="rgba(56,189,248,0.09)" stroke="rgba(56,189,248,0.35)"/>
+          <text x="320" y="349" text-anchor="middle" fill="#7dd3fc" font-family="JetBrains Mono, monospace" font-size="10.5">REMOTE LEADER SERVER ↔ CLIENT · ROS 2 · LIVE DEMO VIDEO AVAILABLE</text>
+        </svg>`;
+    },
+
+    lidarNav() {
+      return `
+        <svg class="schematic" viewBox="0 0 640 400" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Indoor LiDAR SLAM Navigation Robot">
+          <rect width="640" height="400" fill="#0b1220"/>
+          <text x="28" y="34" fill="#94a3b8" font-family="JetBrains Mono, monospace" font-size="11" letter-spacing="1.4">INDOOR LIDAR SLAM // GAZEBO SIM ↔ JETSON NANO HARDWARE</text>
+
+          <!-- Occupancy map frame -->
+          <rect x="28" y="54" width="584" height="258" rx="16" fill="#0f172a" stroke="rgba(148,163,184,0.24)"/>
+          <!-- Walls & Obstacles -->
+          <g fill="rgba(148,163,184,0.16)" stroke="#64748b" stroke-width="1.5">
+            <rect x="54" y="76" width="532" height="214" rx="8" fill="none"/>
+            <rect x="176" y="76" width="22" height="118" rx="3"/>
+            <rect x="336" y="168" width="24" height="122" rx="3"/>
+            <rect x="448" y="102" width="76" height="46" rx="4"/>
+          </g>
+          <!-- Planned path -->
+          <path d="M112 246 C142 238, 184 236, 224 220 C268 202, 270 124, 326 116 C382 108, 412 184, 466 218 C498 238, 526 236, 548 228" fill="none" stroke="#34d399" stroke-width="3" stroke-dasharray="7 5"/>
+          <!-- Robot + LiDAR rays -->
+          <g transform="translate(112,246)">
+            <circle cx="0" cy="0" r="46" fill="rgba(56,189,248,0.12)" stroke="rgba(56,189,248,0.4)" stroke-dasharray="3 3"/>
+            <line x1="0" y1="0" x2="36" y2="-28" stroke="#38bdf8" stroke-width="1.2"/>
+            <line x1="0" y1="0" x2="46" y2="0" stroke="#38bdf8" stroke-width="1.2"/>
+            <line x1="0" y1="0" x2="28" y2="34" stroke="#38bdf8" stroke-width="1.2"/>
+            <circle cx="0" cy="0" r="11" fill="#2563eb" stroke="#bae6fd" stroke-width="2"/>
+          </g>
+          <!-- Goal marker -->
+          <circle cx="548" cy="228" r="9" fill="rgba(251,146,60,0.25)" stroke="#fb923c" stroke-width="2"/>
+          <circle cx="548" cy="228" r="3.5" fill="#fb923c"/>
+
+          <rect x="28" y="328" width="584" height="46" rx="12" fill="rgba(16,185,129,0.1)" stroke="rgba(16,185,129,0.4)"/>
+          <text x="320" y="356" text-anchor="middle" fill="#6ee7b7" font-family="JetBrains Mono, monospace" font-size="10.5">ROS SLAM · AMCL · DYNAMIC OBSTACLE AVOIDANCE · BACHELOR'S THESIS (GOOD)</text>
+        </svg>`;
+    },
   },
 
   skillIcons: {
